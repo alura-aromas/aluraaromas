@@ -52,10 +52,13 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:11px 7px;
   <div class="authbox">
     <div class="authbrand">ALURA<small>GESTÃO & CRM</small></div>
     <h2>Entrar</h2>
-    <p>Use o usuário criado no Supabase para acessar os dados da Alura.</p>
-    <div class="field"><label>E-mail</label><input id="authEmail" type="email" autocomplete="email"></div>
-    <div class="field" style="margin-top:10px"><label>Senha</label><input id="authPassword" type="password" autocomplete="current-password"></div>
-    <button id="authBtn" class="btn primary" style="width:100%;margin-top:14px" onclick="signIn()">Entrar</button>
+    <p>Entre com seu e-mail cadastrado. Não é necessário lembrar a senha.</p>
+    <div class="field"><label for="authEmail">E-mail</label><input id="authEmail" type="email" autocomplete="email"></div>
+    <button id="magicBtn" class="btn primary" style="width:100%;margin-top:14px" onclick="signInByEmail()">Receber link de acesso</button>
+    <details style="margin-top:15px"><summary style="cursor:pointer;font-size:13px">Entrar com senha (opcional)</summary>
+      <div class="field" style="margin-top:10px"><label for="authPassword">Senha</label><input id="authPassword" type="password" autocomplete="current-password"></div>
+      <button id="authBtn" class="btn soft" style="width:100%;margin-top:10px" onclick="signIn()">Entrar com senha</button>
+    </details>
     <div id="authMsg" class="authmsg"></div>
   </div>
 </div><div class="app"><aside><div class="brand">ALURA<small>GESTÃO & CRM</small></div><nav>
@@ -195,6 +198,21 @@ async function signIn(){
  currentUser=data.user;await startApp();
 }
 window.signIn=signIn;
+
+async function signInByEmail(){
+ const emailInput=document.getElementById("authEmail"),msg=document.getElementById("authMsg"),btn=document.getElementById("magicBtn");
+ const email=emailInput.value.trim();
+ if(!email||!emailInput.checkValidity()){msg.textContent="Informe seu e-mail cadastrado.";return}
+ btn.disabled=true;btn.textContent="Enviando…";msg.textContent="";
+ try{
+   const {error}=await sb.auth.signInWithOtp({email,options:{shouldCreateUser:false,emailRedirectTo:"https://alura-aromas.github.io/aluraaromas/gestao/"}});
+   if(error){msg.textContent="Não foi possível enviar o link: "+error.message;return}
+   msg.textContent="Confira sua caixa de entrada e o spam. Abra o link recebido para entrar no CRM.";
+ }catch(e){msg.textContent="Não foi possível enviar o link. Verifique a conexão e tente novamente."}
+ finally{btn.disabled=false;btn.textContent="Receber link de acesso"}
+}
+window.signInByEmail=signInByEmail;
+
 
 async function signOut(){await sb.auth.signOut();location.reload()}
 window.signOut=signOut;
