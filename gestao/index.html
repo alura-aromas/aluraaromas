@@ -59,11 +59,11 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:11px 7px;
       <div class="field" style="margin-top:10px"><label for="authPassword">Senha</label><input id="authPassword" type="password" autocomplete="current-password"></div>
       <button id="authBtn" class="btn soft" style="width:100%;margin-top:10px" onclick="signIn()">Entrar com senha</button>
     </details>
-    <button class="btn soft" style="width:100%;margin-top:12px" onclick="openLocal()">Voltar ao CRM sem login</button><div id="authMsg" class="authmsg"></div>
+    <div id="authMsg" class="authmsg"></div><button id="cloudRetry" class="btn soft" style="width:100%;margin-top:10px" hidden onclick="location.reload()">Tentar conectar novamente</button>
   </div>
 </div><div class="app"><aside><div class="brand">ALURA<small>GESTÃO & CRM</small></div><nav>
 <button class="active" data-page="dash">Visão geral</button><button data-page="crm">CRM</button><button data-page="email">E-mails</button><button data-page="estoque">Estoque</button><button data-page="vendas">Vendas & caixa</button><button data-page="relatorios">Relatórios</button><button data-page="social">Instagram & WhatsApp</button></nav></aside>
-<main><div class="top"><b>ALURA Gestão</b><div style="display:flex;align-items:center;gap:10px"><span id="syncLabel">Supabase · conectando…</span><button id="cloudBtn" class="btn soft" onclick="connectCloud()">Conectar nuvem</button></div></div><div class="content"><div id="localNotice" class="notice" hidden style="margin-bottom:12px"><b>Modo local — sem login.</b> Base inicial e alterações salvas neste navegador. Não contém os registros da nuvem; estoque inicial e caixa não representam os saldos atuais. Não sincroniza com o Supabase. Use somente em aparelho privado.</div>
+<main><div class="top"><b>ALURA Gestão</b><div style="display:flex;align-items:center;gap:10px"><span id="syncLabel">Supabase · conectando…</span><button class="btn soft" onclick="signOut()">Sair</button></div></div><div class="content">
 <section id="dash" class="page active"><h1>Visão geral</h1><div class="sub">Um painel simples para tocar a Alura sem virar refém de planilha.</div><div class="grid4"><div class="card"><div class="label">Leads</div><div class="value" id="mLeads">50</div></div><div class="card"><div class="label">Em contato</div><div class="value" id="mContact">0</div></div><div class="card"><div class="label">Clientes</div><div class="value" id="mClients">0</div></div><div class="card"><div class="label">Estoque crítico</div><div class="value">3</div></div></div><div class="panel"><div class="notice">Quando o Supabase está conectado, os dados ficam sincronizados entre aparelhos. Se houver falha, o CRM abre automaticamente em modo local para não interromper a operação.</div><div class="notice">Instagram e WhatsApp estão apenas com a área preparada. A conexão real entra depois via Meta Business.</div></div></section>
 
 <section id="crm" class="page"><h1>CRM Outbound</h1><div class="sub">Cada lead já vem com contexto comercial e e-mail personalizado pronto para copiar e colar.</div>
@@ -124,15 +124,9 @@ const stockSeed=[
 
 const SB_URL="https://knsinfiyvltesneknaof.supabase.co";
 const SB_KEY="sb_publishable_SA7VLnWCJL6Fqx3v78pRNA_PzIU_Pvt";
-const sb=window.supabase?.createClient(SB_URL,SB_KEY)||null;
+const sb=supabase.createClient(SB_URL,SB_KEY);
 
-let currentUser=null,leads=[],stock=[],cash=[],sales=[],localMode=false;
-const LOCAL_KEY='alura-crm-local-v1';
-const localId=()=> 'local-'+(globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2));
-function persistLocal(){if(!localMode)return;try{localStorage.setItem(LOCAL_KEY,JSON.stringify({leads,stock,cash,sales}));}catch(e){setSync('Modo local · falha ao salvar neste aparelho');}}
-function openLocal(){localMode=true;currentUser=null;let saved=null;try{saved=JSON.parse(localStorage.getItem(LOCAL_KEY)||'null')}catch(e){};const valid=saved&&['leads','stock','cash','sales'].every(k=>Array.isArray(saved[k]));leads=valid?saved.leads:seed.map(l=>({...l,id:'local-'+l.id,city:'Belo Horizonte',state:'MG'}));stock=valid?saved.stock:stockSeed.map((p,i)=>({...p,id:'local-stock-'+(i+1)}));cash=valid?saved.cash:[];sales=valid?saved.sales:[];document.getElementById('authGate').classList.add('hidden');setBusy(false);setSync('Modo local · neste aparelho');document.getElementById('cloudBtn').textContent='Conectar nuvem';document.getElementById('localNotice').hidden=false;renderAll();}
-function connectCloud(){if(!localMode){signOut();return}document.getElementById('authGate').classList.remove('hidden');}
-window.connectCloud=connectCloud;window.openLocal=openLocal;
+let currentUser=null,leads=[],stock=[],cash=[],sales=[];
 const brl=v=>Number(v||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const modal=document.getElementById("modal"),mc=document.getElementById("modalContent");
 function openModal(x){mc.innerHTML=x;modal.classList.add("open")}
@@ -201,7 +195,7 @@ async function signIn(){
  const {data,error}=await sb.auth.signInWithPassword({email,password});
  btn.disabled=false;btn.textContent="Entrar";
  if(error){msg.textContent="Não foi possível entrar: "+error.message;return}
- localMode=false;currentUser=data.user;await startApp();
+ currentUser=data.user;await startApp();
 }
 window.signIn=signIn;
 
@@ -220,7 +214,7 @@ async function signInByEmail(){
 window.signInByEmail=signInByEmail;
 
 
-async function signOut(){if(sb)await sb.auth.signOut();openLocal()}
+async function signOut(){await sb.auth.signOut();location.reload()}
 window.signOut=signOut;
 
 async function seedIfEmpty(){
@@ -252,36 +246,25 @@ async function loadAll(){
 }
 
 async function startApp(){
- localMode=false;document.getElementById("localNotice").hidden=true;document.getElementById("cloudBtn").textContent="Sair da nuvem";
- document.getElementById("authGate").classList.add("hidden");
+ document.getElementById("authGate").classList.remove("hidden");
  try{
    setSync("Supabase · verificando…");
    await runHealthCheck();
    await seedIfEmpty();
    await loadAll();
+   document.getElementById("authGate").classList.add("hidden");
  }catch(e){
    console.error("ALURA/Supabase",e);
    setBusy(false);
-   // Fallback: CRM permanece utilizável mesmo se o Supabase estiver com erro.
-   leads=seed.map(l=>({...l,id:"local-"+l.id,city:"Belo Horizonte",state:"MG"}));
-   stock=stockSeed.map((p,i)=>({...p,id:"local-stock-"+(i+1)}));
-   cash=[];sales=[];
-   renderAll();
-   setSync("Modo local · Supabase indisponível");
-   const msg=errorText(e);
-   openModal(
-     '<h2>Supabase ainda não sincronizou</h2>'+
-     '<div class="notice"><b>O CRM foi carregado em modo local</b>. Os 50 leads, e-mails personalizados e estoque continuam disponíveis para uso e teste.</div>'+
-     '<div class="field full"><label>Erro técnico</label><textarea readonly style="min-height:120px">'+esc(msg)+'</textarea></div>'+
-     '<p class="meta">Enquanto este erro existir, alterações feitas no modo local não serão gravadas no banco. O login da Alura continua válido.</p>'+
-     '<div class="modalactions"><button class="btn soft" onclick="closeModal()">Usar CRM agora</button><button class="btn primary" onclick="location.reload()">Testar sincronização</button></div>'
-   );
+   leads=[];stock=[];cash=[];sales=[];
+   setSync("Supabase · indisponível");
+   document.getElementById("authMsg").textContent="Não foi possível sincronizar com a nuvem: "+errorText(e)+". Nenhum dado local será utilizado.";
+   document.getElementById("cloudRetry").hidden=false;
  }
 }
 
 async function setStage(id,v){
  const l=leads.find(x=>x.id===id);
- if(localMode||String(id).startsWith("local-")){if(l)l.stage=v;renderAll();return}
  const r=await sb.from("leads").update({stage:v}).eq("id",id);if(r.error)return alert(r.error.message);
  if(l)l.stage=v;renderAll();
 }
@@ -298,8 +281,7 @@ function openLeadForm(){openModal('<h2>Novo lead</h2><div class="formgrid"><div 
 window.openLeadForm=openLeadForm;
 async function saveLead(){
  const name=lfName.value.trim();if(!name)return alert("Informe o nome do negócio.");
- const row={owner_id:currentUser?.id||null,name,neighborhood:lfNeigh.value.trim(),city:"Belo Horizonte",state:"MG",segment:lfSeg.value.trim(),email:lfEmail.value.trim(),priority:lfPri.value,website:lfSite.value.trim()||null,address:lfAddr.value.trim()||null,stage:"Novo lead",source:"Cadastro manual"};
- if(localMode){leads.unshift({...row,id:localId(),created_at:new Date().toISOString()});closeModal();renderAll();return}
+ const row={owner_id:currentUser.id,name,neighborhood:lfNeigh.value.trim(),city:"Belo Horizonte",state:"MG",segment:lfSeg.value.trim(),email:lfEmail.value.trim(),priority:lfPri.value,website:lfSite.value.trim()||null,address:lfAddr.value.trim()||null,stage:"Novo lead",source:"Cadastro manual"};
  const r=await sb.from("leads").insert(row).select().single();if(r.error)return alert(r.error.message);leads.unshift(r.data);closeModal();renderAll()
 }
 window.saveLead=saveLead;
@@ -308,27 +290,25 @@ function editLead(id){const l=leads.find(x=>x.id===id);openModal('<h2>Editar lea
 window.editLead=editLead;
 async function updateLead(id){
  const patch={name:efName.value.trim(),neighborhood:efNeigh.value.trim(),segment:efSeg.value.trim(),email:efEmail.value.trim(),priority:efPri.value,website:efSite.value.trim()||null,address:efAddr.value.trim()||null};
- if(localMode){Object.assign(leads.find(x=>x.id===id),patch);closeModal();renderAll();return}
  const r=await sb.from("leads").update(patch).eq("id",id);if(r.error)return alert(r.error.message);Object.assign(leads.find(x=>x.id===id),patch);closeModal();renderAll()
 }
 window.updateLead=updateLead;
-async function deleteLead(id){if(!confirm("Excluir este lead?"))return;if(localMode){leads=leads.filter(x=>x.id!==id);closeModal();renderAll();return;}const r=await sb.from("leads").delete().eq("id",id);if(r.error)return alert(r.error.message);leads=leads.filter(x=>x.id!==id);closeModal();renderAll()}
+async function deleteLead(id){if(!confirm("Excluir este lead?"))return;const r=await sb.from("leads").delete().eq("id",id);if(r.error)return alert(r.error.message);leads=leads.filter(x=>x.id!==id);closeModal();renderAll()}
 window.deleteLead=deleteLead;
 
 function renderStock(){const el=document.getElementById("stockList");if(!el)return;el.innerHTML=stock.map(x=>'<div class="stockrow"><b>'+esc(x.name)+'</b><span>'+x.stock_qty+' un.</span><span>mín. '+x.min_stock+'</span><span class="badge '+(x.stock_qty<x.min_stock?"C":x.stock_qty<=x.min_stock+2?"B":"A")+'">'+(x.stock_qty<x.min_stock?"Crítico":x.stock_qty<=x.min_stock+2?"Atenção":"OK")+'</span><div class="qtyBtns"><button onclick="qty(\''+x.id+'\',-1)">−</button><button onclick="qty(\''+x.id+'\',1)">+</button></div></div>').join("")}
-async function qty(id,d){const x=stock.find(s=>s.id===id),next=Math.max(0,x.stock_qty+d);if(localMode||String(id).startsWith("local-stock-")){x.stock_qty=next;renderAll();return}const u=await sb.from("products").update({stock_qty:next}).eq("id",id);if(u.error)return alert(u.error.message);await sb.from("stock_movements").insert({owner_id:currentUser.id,product_id:id,movement_type:d>0?"entrada":"saida",quantity:Math.abs(d),reason:"Ajuste manual"});x.stock_qty=next;renderAll()}
+async function qty(id,d){const x=stock.find(s=>s.id===id),next=Math.max(0,x.stock_qty+d);const u=await sb.from("products").update({stock_qty:next}).eq("id",id);if(u.error)return alert(u.error.message);await sb.from("stock_movements").insert({owner_id:currentUser.id,product_id:id,movement_type:d>0?"entrada":"saida",quantity:Math.abs(d),reason:"Ajuste manual"});x.stock_qty=next;renderAll()}
 window.qty=qty;
 
 function openStockForm(){openModal('<h2>Novo produto</h2><div class="formgrid"><div class="field full"><label>Produto</label><input id="sfName"></div><div class="field"><label>Quantidade</label><input id="sfQty" type="number" min="0" value="0"></div><div class="field"><label>Mínimo</label><input id="sfMin" type="number" min="0" value="5"></div><div class="field"><label>Preço</label><input id="sfPrice" type="number" step="0.01" min="0" value="0"></div><div class="field"><label>Categoria</label><input id="sfCat"></div></div><div class="modalactions"><button class="btn primary" onclick="saveStock()">Adicionar</button></div>')}
 window.openStockForm=openStockForm;
-async function saveStock(){if(!sfName.value.trim())return alert("Informe o produto.");const row={owner_id:currentUser?.id||null,name:sfName.value.trim(),category:sfCat.value.trim()||null,unit_price:+sfPrice.value||0,stock_qty:+sfQty.value||0,min_stock:+sfMin.value||0};if(localMode){stock.push({...row,id:localId(),active:true});closeModal();renderAll();return}const r=await sb.from("products").insert(row).select().single();if(r.error)return alert(r.error.message);stock.push(r.data);closeModal();renderAll()}
+async function saveStock(){if(!sfName.value.trim())return alert("Informe o produto.");const row={owner_id:currentUser.id,name:sfName.value.trim(),category:sfCat.value.trim()||null,unit_price:+sfPrice.value||0,stock_qty:+sfQty.value||0,min_stock:+sfMin.value||0};const r=await sb.from("products").insert(row).select().single();if(r.error)return alert(r.error.message);stock.push(r.data);closeModal();renderAll()}
 window.saveStock=saveStock;
 
 function openSaleForm(){openModal('<h2>Registrar venda</h2><div class="formgrid"><div class="field full"><label>Cliente</label><input id="saleClient"></div><div class="field"><label>Produto</label><select id="saleProd">'+stock.map(x=>'<option value="'+x.id+'">'+esc(x.name)+'</option>').join("")+'</select></div><div class="field"><label>Quantidade</label><input id="saleQty" type="number" min="1" value="1"></div><div class="field"><label>Total</label><input id="saleValue" type="number" step="0.01" min="0"></div><div class="field"><label>Canal</label><select id="saleChannel"><option>WhatsApp</option><option>Instagram</option><option>Direto</option><option>Outro</option></select></div></div><div class="modalactions"><button class="btn primary" onclick="saveSale()">Registrar</button></div>')}
 window.openSaleForm=openSaleForm;
 async function saveSale(){
  const val=+saleValue.value||0,q=+saleQty.value||1,p=stock.find(x=>x.id===saleProd.value);if(!p)return alert("Produto inválido.");
- if(localMode){if(!Number.isFinite(val)||val<=0||!Number.isInteger(q)||q<1||q>p.stock_qty)return alert("Informe total e quantidade válida em estoque.");const now=new Date().toISOString(),id=localId(),customer=saleClient.value.trim()||"Cliente";sales.unshift({id,customer_name:customer,channel:saleChannel.value,total:val,payment_status:"pago",sold_at:now,created_at:now});cash.unshift({id:localId(),movement_type:"entrada",category:"Venda",description:"Venda · "+customer+" · "+p.name,amount:val,related_sale_id:id,occurred_at:now,created_at:now});p.stock_qty-=q;closeModal();renderAll();return;}
  const sr=await sb.from("sales").insert({owner_id:currentUser.id,customer_name:saleClient.value.trim()||"Cliente",channel:saleChannel.value,total:val,payment_status:"pago"}).select().single();if(sr.error)return alert(sr.error.message);
  await sb.from("sale_items").insert({sale_id:sr.data.id,product_id:p.id,product_name:p.name,quantity:q,unit_price:q?val/q:val});
  const next=Math.max(0,p.stock_qty-q);await sb.from("products").update({stock_qty:next}).eq("id",p.id);await sb.from("stock_movements").insert({owner_id:currentUser.id,product_id:p.id,movement_type:"saida",quantity:q,reason:"Venda"});
@@ -339,7 +319,7 @@ window.saveSale=saveSale;
 
 function openCashForm(){openModal('<h2>Entrada / saída</h2><div class="formgrid"><div class="field full"><label>Descrição</label><input id="cfDesc"></div><div class="field"><label>Tipo</label><select id="cfType"><option value="entrada">Entrada</option><option value="saida">Saída</option></select></div><div class="field"><label>Valor</label><input id="cfVal" type="number" step="0.01" min="0"></div></div><div class="modalactions"><button class="btn primary" onclick="saveCash()">Salvar</button></div>')}
 window.openCashForm=openCashForm;
-async function saveCash(){const v=+cfVal.value||0;if(!cfDesc.value.trim()||!v)return alert("Preencha descrição e valor.");const row={owner_id:currentUser?.id||null,movement_type:cfType.value,description:cfDesc.value.trim(),amount:v};if(localMode){const now=new Date().toISOString();cash.unshift({...row,id:localId(),occurred_at:now,created_at:now});closeModal();renderAll();return}const r=await sb.from("cash_movements").insert(row).select().single();if(r.error)return alert(r.error.message);cash.unshift(r.data);closeModal();renderAll()}
+async function saveCash(){const v=+cfVal.value||0;if(!cfDesc.value.trim()||!v)return alert("Preencha descrição e valor.");const row={owner_id:currentUser.id,movement_type:cfType.value,description:cfDesc.value.trim(),amount:v};const r=await sb.from("cash_movements").insert(row).select().single();if(r.error)return alert(r.error.message);cash.unshift(r.data);closeModal();renderAll()}
 window.saveCash=saveCash;
 
 function renderCash(){
@@ -424,18 +404,15 @@ function renderReports(){
 }
 window.renderReports=renderReports;
 
-function renderAll(){renderFilters();renderLeads();renderStock();renderCash();metrics();renderReports();persistLocal()}
+function renderAll(){renderFilters();renderLeads();renderStock();renderCash();metrics();renderReports()}
 
 document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>{const id=b.dataset.page;document.querySelectorAll("[data-page]").forEach(x=>x.classList.toggle("active",x.dataset.page===id));document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));window.scrollTo({top:0,behavior:"smooth"})});
 ["search","priority","neigh"].forEach(id=>document.getElementById(id)?.addEventListener("input",renderLeads));document.getElementById("reportType")?.addEventListener("change",()=>{document.getElementById("reportPeriod").innerHTML="";renderReports()});document.getElementById("reportPeriod")?.addEventListener("change",renderReports);
 
-openLocal();
 (async()=>{
- if(!sb)return;
- try{
  const {data}=await sb.auth.getSession();
- if(data.session){localMode=false;currentUser=data.session.user;await startApp()}
- sb.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_IN"&&session&&!currentUser&&!document.getElementById("authGate").classList.contains("hidden")){setTimeout(()=>{localMode=false;currentUser=session.user;startApp()},0)}});
- }catch(e){console.warn("Nuvem indisponível",e)}
+ if(data.session){currentUser=data.session.user;await startApp()}
+ else document.getElementById("authGate").classList.remove("hidden");
+ sb.auth.onAuthStateChange(async(event,session)=>{if(event==="SIGNED_IN"&&session&&!currentUser){currentUser=session.user;await startApp()}});
 })();
 </script></body></html>
