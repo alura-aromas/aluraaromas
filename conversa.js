@@ -3,14 +3,24 @@
 (() => {
   const A = window.ALURA; if (!A) return;
   const API = 'https://alura-atendimento.evandrobpjaconi.workers.dev/api/', PEDIDO = 'alura-pedido';
+  const AQUI = document.currentScript.src;
   const TESTE = /\/teste-/.test(location.pathname), PAGINA = location.origin + location.pathname;
   const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
   const manda = (rota, corpo) => fetch(API + rota, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) }).then(async r => ({ ok: r.ok, s: r.status, j: await r.json().catch(() => ({})) }));
   const zap = t => 'https://wa.me/' + A.FONE + '?text=' + encodeURIComponent(t + (A.AD ? '\nVim pelo ' + A.AD + '.' : ''));
   document.head.append(el('style', null, `
 .cv{position:fixed;right:16px;bottom:104px;z-index:44;display:flex;flex-direction:column;align-items:flex-end}
-.cv-b{display:flex;align-items:center;gap:7px;min-height:48px;padding:0 20px;border:0;border-radius:99px;background:linear-gradient(180deg,#707559,#52573e);color:#fff8ea;font:700 14px/1 Arial,sans-serif;box-shadow:0 12px 30px rgba(70,45,28,.3);cursor:pointer}
-.cv-b i{width:9px;height:14px;border-radius:50% 50% 48% 48%/68% 68% 34% 34%;background:radial-gradient(circle at 50% 78%,#fff8d8 0 22%,#ffc65a 50%,#e8842a)}
+.cv-b{--b1:36px 58px 30px 66px/42px 30px 40px 26px;--b2:58px 34px 62px 32px/28px 42px 26px 40px;--b3:44px 70px 40px 48px/34px 28px 44px 32px;position:relative;isolation:isolate;display:flex;align-items:center;gap:9px;min-height:60px;padding:0 28px 0 22px;border:0;background:none;color:#fff8ea;font:400 18px/1 Alura,Georgia,serif;letter-spacing:.02em;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cv-b::before,.cv-b::after{content:"";position:absolute;z-index:-1;animation:cvb 13s ease-in-out infinite alternate}
+.cv-b::before{inset:0;border-radius:var(--b1);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75 .5' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .96 0 0 0 0 .82 0 0 0 .62 -.27'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(120% 150% at 18% 0,#7f8463,#5b6145 52%,#454a34);box-shadow:0 14px 30px #462d1c47,inset 0 1px 0 #ffffff38}
+.cv-b::after{inset:-6px -7px -5px -5px;border:1.3px solid #6b705399;border-radius:var(--b3);animation-duration:17s;animation-direction:alternate-reverse}
+@keyframes cvb{0%{border-radius:var(--b1)}50%{border-radius:var(--b2)}100%{border-radius:var(--b3)}}
+.cv{display:flex;flex-direction:column;align-items:flex-end;gap:14px}.cv-b{transition:transform .4s cubic-bezier(.3,.9,.3,1),opacity .3s}.cv.some .cv-b{transform:translateY(150%);opacity:0;pointer-events:none}
+.cv-q{position:relative;display:flex;align-items:flex-start;gap:2px;max-width:min(310px,calc(100vw - 40px));padding:15px 6px 16px 20px;background:#fffaf0;color:#2d2118;border-radius:30px 22px 9px 34px/26px 32px 11px 28px;box-shadow:0 18px 44px #3c281a40,inset 0 0 0 1px #5c453022;transform-origin:92% 100%;animation:cvq .5s cubic-bezier(.2,1.35,.4,1)}@keyframes cvq{from{opacity:0;transform:translateY(14px) scale(.86)}}
+.cv-q button{all:unset;box-sizing:border-box;cursor:pointer}.cv-q button:first-child{font:italic 400 18px/1.32 Alura,Georgia,serif;text-wrap:pretty}.cv-q button:last-child{flex:none;width:40px;height:40px;margin:-10px 0 -12px;text-align:center;font:400 21px/40px Arial,sans-serif;color:#7a6049}.cv-q button:focus-visible{outline:2px solid #2d2118;outline-offset:3px;border-radius:8px}
+@media(prefers-reduced-motion:reduce){.cv-q{animation:none}.cv-b{transition:none}}
+.cv-b i{width:17px;height:27px;margin:-5px 0 0;background:url("${new URL('assets/chama.webp', AQUI)}") 50% 0/contain no-repeat;transform-origin:50% 88%;animation:cvc 1.9s ease-in-out infinite alternate}@keyframes cvc{0%{rotate:-3deg}50%{scale:.95 1.07}100%{rotate:3deg}}
+.cv-b:hover::before{filter:brightness(1.09)}.cv-b:focus-visible{outline:2px solid #2d2118;outline-offset:8px;border-radius:30px}@media(prefers-reduced-motion:reduce){.cv-b::before,.cv-b::after,.cv-b i{animation:none}}
 .cv.on .cv-b{display:none}.cv-p{width:min(390px,calc(100vw - 24px));height:min(600px,calc(100dvh - 130px));display:flex;flex-direction:column;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:0 28px 80px rgba(60,40,20,.36)}
 .cv-t{display:flex;align-items:center;justify-content:space-between;padding:14px 10px 12px 22px;border-bottom:1px solid var(--line)}.cv-t p{margin:0;font:400 22px/1.15 Georgia,serif}.cv-t button{width:44px;height:44px;border:0;background:none;color:var(--ink);font:26px/1 Arial;cursor:pointer}
 .cv-l{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
@@ -23,7 +33,7 @@
 .cv-p:focus{outline:0}.cv-n button{border:0;background:none;padding:8px 4px;margin:-8px 0;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.cv-n span{display:block;margin-top:4px}
 @media(min-width:861px){.cv{right:24px;bottom:24px}.cv-p{height:min(620px,calc(100dvh - 48px))}}
 .cv.on{z-index:60}
-@media(max-width:860px){.cv{right:14px;bottom:84px}.cv-b{width:50px;height:50px;min-height:0;padding:0;justify-content:center;font-size:0;gap:0}.cv-b span{display:none}.cv-b i{width:14px;height:21px}
+@media(max-width:860px){.cv{right:14px;bottom:84px}.cv-b{--b1:58% 42% 47% 53%/48% 57% 43% 52%;--b2:45% 55% 58% 42%/56% 44% 56% 44%;--b3:54% 46% 42% 58%/43% 54% 46% 57%;width:56px;height:54px;min-height:0;padding:0;justify-content:center;font-size:0;gap:0}.cv-b span{display:none}.cv-b i{width:20px;height:32px;margin-top:-6px}
 .cv.on{left:max(10px,calc(100vw - 440px));right:10px;bottom:calc(10px + var(--sobe,0px));align-items:stretch}.cv-p{width:auto;height:min(500px,calc(var(--alt,100dvh) - 20px));border-radius:22px}
 .cv-t{padding:4px 4px 4px 16px}.cv-t p{font-size:18px}.cv-l{padding:12px}.cv-m{font-size:15px;line-height:1.45;padding:10px 13px}.cv-f{padding:8px 10px 2px}.cv-f textarea{height:44px;padding:10px 12px}.cv-f button{min-width:70px}.cv-z{padding:9px 12px 7px;font-size:13px}.cv-n{padding:0 12px 9px;font-size:11px}}`));
 
@@ -43,20 +53,74 @@
   p.append(topo, lista, f, jen, nota0);
   raiz.append(p, abrir); document.body.append(raiz);
   const fala = (q, t) => { const b = el('div', 'cv-m cv-' + q, t); lista.append(b); lista.scrollTop = lista.scrollHeight; return b; };
-  fala('a', 'Oi! Que momento você quer reservar hoje?');
-  const alterna = v => { p.hidden = !v; raiz.classList.toggle('on', v); abrir.setAttribute('aria-expanded', String(v)); v ? (toque ? p.focus({ preventScroll: true }) : campo.focus()) : abrir.focus({ preventScroll: true }); encaixa(); };
+  const alterna = v => { if (v) { tiraToque(); if (!lista.childElementCount) { const t = leitura(); abre(OI + t.texto); } mede('chat_aberto'); } raiz.classList.remove('some'); p.hidden = !v; raiz.classList.toggle('on', v); abrir.setAttribute('aria-expanded', String(v)); v ? (toque ? p.focus({ preventScroll: true }) : campo.focus()) : abrir.focus({ preventScroll: true }); encaixa(); };
   abrir.onclick = () => alterna(true); x.onclick = () => alterna(false);
   document.addEventListener('click', e => { if (e.target.closest('[data-conversa]')) alterna(true); });
   p.addEventListener('keydown', e => { if (e.key === 'Escape') alterna(false); });
   campo.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); f.requestSubmit(); } });
+  // Jornada (5 A's): o mesmo modelo do assistente da Sapiência. O botão some enquanto a pessoa rola e volta quando ela para.
+  // Quando o comportamento mostra dúvida, ele oferece ajuda com uma pergunta sobre o que está na tela.
+  // Sinais: parou, releu, comparou aromas, fechou os momentos sem enviar, está saindo. No máximo 2 toques, e um "×" encerra.
+  // Fica só na memória da página: sem cookie. Para a base vai só o tipo do sinal, nunca o que a pessoa escreve.
+  const OI = 'Oi! Eu ajudo a Jenifer por aqui. ', nome = i => (document.querySelector('#' + i + ' .chapter-name') || {}).textContent;
+  const PARTES = {
+    inicio: ['assimilacao', 'Que momento do seu dia você quer deixar mais gostoso?'],
+    conheca: ['assimilacao', 'Onde você se sente mais em paz na sua casa? Eu acho o aroma desse lugar.'],
+    ritual: ['atracao', 'Como é a sua noite ideal? Me conta e eu digo qual vela combina.'],
+    lancamento: ['atracao', 'O que você quer que as pessoas sintam ao entrar na sua casa?'],
+    'velas-atmos': ['arguicao', 'Ficou entre dois aromas? Me conta o momento e eu escolho com você.'],
+    kits: ['acao', 'É para a sua casa ou para presente? Eu monto o kit com você.'],
+    catalogo: ['arguicao', 'Qual cena combina mais com você hoje? Eu te mostro o aroma dela.'],
+    semana: ['arguicao', 'Qual dia da sua semana merece um momento só seu?'],
+    quem: ['atracao', 'E o seu momento, onde é? A Jenifer tem uma vela para ele.'],
+    refil: ['arguicao', 'Quer saber como a sua próxima vela sai com desconto?'],
+    presentes: ['acao', 'Para quem é o presente? Me conta como a pessoa é e eu sugiro o aroma.'],
+    clientes: ['apologia', 'Qual aroma faria a sua casa virar assunto?'],
+    lojas: ['acao', 'Como é o seu espaço? Eu te ajudo a escolher o aroma para receber as suas clientes.'],
+  };
+  const AROMAS = ['vela-aura', 'vela-oceano', 'vela-rubi', 'vespera', 'bruma', 'caramelatto', 'gaia'];
+  const nasceu = Date.now(), vistos = new Set(), olhou = new Map(); let toques = 0, ultimo = 0, dispensou = false, balao = null, parado, volta, yy = scrollY, dir = 0, viradas = [];
+  const noMeio = i => { const e = document.getElementById(i); if (!e) return false; const r = e.getBoundingClientRect(), m = innerHeight / 2; return r.top <= m && r.bottom >= m && r.left < innerWidth / 2 && r.right > innerWidth / 2; };
+  const leitura = () => {
+    const a = AROMAS.find(noMeio); if (a) { const n = nome(a); return { secao: a, etapa: 'arguicao', texto: `Quer saber se ${n} combina com o seu momento? Me conta como ele é.` }; }
+    const s = Object.keys(PARTES).find(noMeio) || 'inicio'; return { secao: s, etapa: PARTES[s][0], texto: PARTES[s][1] };
+  };
+  const mede = (tipo, d) => { const l = leitura(); if (window.ALURA_MEDIDA) ALURA_MEDIDA(tipo, { secao: l.secao, jornada: l.etapa, ...d }); };
+  const abre = t => { fala('a', t); conversa.push({ papel: 'assistente', texto: t }); };
+  const tiraToque = () => { if (balao) { balao.remove(); balao = null; } };
+  const toca = (motivo, texto, etapa) => {
+    const l = { ...leitura(), ...(texto && { texto }), ...(etapa && { etapa }) }, chave = texto ? motivo : l.secao, agora = Date.now();
+    if (!p.hidden || dispensou || toques >= 2 || document.hidden || document.querySelector('dialog[open]') || vistos.has(chave)) return;
+    if (agora - nasceu < 8000 || agora - ultimo < 45000) return;
+    vistos.add(chave); toques++; ultimo = agora; mede('toque', { jornada: l.etapa, alvo: motivo }); tiraToque();
+    const b = el('div', 'cv-q'), ir = el('button', null, l.texto), nao = el('button', null, '×'); ir.type = nao.type = 'button'; nao.setAttribute('aria-label', 'Dispensar'); b.setAttribute('role', 'status'); b.append(ir, nao);
+    raiz.insertBefore(b, abrir); raiz.classList.remove('some'); balao = b;
+    ir.onclick = () => { mede('toque_clicado', { jornada: l.etapa, alvo: motivo }); if (!lista.childElementCount) abre(OI + l.texto); else abre(l.texto); alterna(true); };
+    nao.onclick = () => { mede('toque_dispensado', { jornada: l.etapa, alvo: motivo }); tiraToque(); dispensou = true; };
+    setTimeout(() => { if (balao === b) tiraToque(); }, 22000);
+  };
+  const espera = () => { clearTimeout(parado); parado = setTimeout(() => toca('parou'), 16000); };
+  addEventListener('scroll', () => {
+    const y = scrollY, d = y - yy; if (Math.abs(d) < 6) return; const n = d > 0 ? 1 : -1, agora = Date.now();
+    if (n !== dir) { if (dir === 1) { viradas = viradas.filter(t => agora - t < 30000); viradas.push(agora); if (viradas.length > 2) { viradas = []; toca('releu'); } } dir = n; }
+    yy = y; if (p.hidden && !balao) { raiz.classList.toggle('some', n === 1 && y > 200); clearTimeout(volta); volta = setTimeout(() => raiz.classList.remove('some'), 900); }
+    espera();
+  }, { passive: true });
+  const compara = t => { const agora = Date.now(); olhou.set(t, agora); for (const [k, h] of olhou) if (agora - h > 60000) olhou.delete(k); if (olhou.size > 2) { const [a, b] = [...olhou.keys()].slice(-2); toca('comparou', `Está entre ${a} e ${b}? Me conta o momento e eu te digo qual.`, 'arguicao'); olhou.clear(); } };
+  document.addEventListener('click', e => { espera(); const t = e.target.closest('.palco [role=tab], .paleta a'); if (t) setTimeout(() => compara(t.textContent.trim()), 1500); });
+  const gav = document.getElementById('gav'), det = document.getElementById('det');
+  if (gav) gav.addEventListener('close', () => { if (Object.keys(A.C).length) setTimeout(() => toca('deixou-momentos', 'Ficou alguma dúvida antes de reservar? Posso ajudar com o aroma, o presente ou o refil.', 'acao'), 4000); });
+  if (det) det.addEventListener('close', () => { const n = (det.querySelector('#dn') || {}).textContent; if (n) setTimeout(() => compara(n), 1500); });
+  document.addEventListener('mouseout', e => { if (!e.relatedTarget && e.clientY <= 0 && Date.now() - nasceu > 20000) toca('saindo'); });
+  espera();
   const FORA = 'Não consegui responder agora. Pode chamar a Jenifer pelo WhatsApp, aqui embaixo.';
   f.addEventListener('submit', async e => {
     e.preventDefault(); const t = campo.value.trim(); if (!t || ocupado) return;
-    ocupado = ok.disabled = true; campo.value = ''; fala('v', t); conversa.push({ papel: 'pessoa', texto: t });
+    ocupado = ok.disabled = true; campo.value = ''; fala('v', t); conversa.push({ papel: 'pessoa', texto: t }); mede('pergunta');
     jen.href = zap('Oi, Jenifer! Estava conversando no catálogo da Alura:\n' + conversa.filter(m => m.papel === 'pessoa').slice(-4).map(m => '• ' + m.texto.slice(0, 200)).join('\n'));
     const w = fala('a', '…'); w.classList.add('cv-w');
     try {
-      const { ok: bom, s, j } = await manda('assistente', { mensagens: conversa.slice(-16), conversa: id, pagina: PAGINA }); w.remove();
+      const { ok: bom, s, j } = await manda('assistente', { mensagens: conversa.slice(-16), conversa: id, pagina: PAGINA, contexto: (({ secao, etapa }) => ({ secao, etapa }))(leitura()) }); w.remove();
       if (bom && j.texto) {
         conversa.push({ papel: 'assistente', texto: j.texto }); fala('a', j.texto);
         for (const i of j.produtos || []) { const q = A.by(i); if (!q) continue; const c = el('div', 'cv-c'), im = el('img'), sp = el('span'), b = el('button', null, 'Reservar momento'); im.src = A.IMG + q.i; im.alt = ''; sp.append(el('b', null, q.n), q.f, el('br'), A.R(q.p)); b.type = 'button'; b.dataset.a = i; c.append(im, sp, b); lista.append(c); }

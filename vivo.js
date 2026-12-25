@@ -75,7 +75,7 @@ void main(){
   };
 
   // Livro de aromas e menu suspenso andam juntos
-  const FUNDO = { 'vela-aura': '#e9c3b1', 'vela-oceano': '#1f2f49', 'vela-rubi': '#6f1420', vespera: '#4a3322', bruma: '#b9c6ba', caramelatto: '#5a2816', gaia: '#3c4729' };
+  const FUNDO = { 'vela-aura': '#e9c3b1', 'vela-oceano': '#1f2f49', 'vela-rubi': '#6f1420', vespera: '#4a3322', bruma: '#b4c6ce', caramelatto: '#5a2816', gaia: '#3c4729' };
   qq('.palco').forEach(p => {
     const tabs = qq('[role=tab]', p), linha = p.closest('.linha'), b = linha && q('.livro', linha), caps = b ? qq('.section', b) : [], atalhos = linha ? qq('.paleta a', linha) : []; let i = 0;
     const alvo = r => { const f = q('.fr', tabs[i]).getBoundingClientRect(); return [f.left - r.left + f.width / 2, f.top - r.top + f.height * .56]; };
