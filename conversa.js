@@ -9,7 +9,7 @@
   const zap = t => 'https://wa.me/' + A.FONE + '?text=' + encodeURIComponent(t + (A.AD ? '\nVim pelo ' + A.AD + '.' : ''));
   document.head.append(el('style', null, `
 .cv{position:fixed;right:16px;bottom:104px;z-index:44;display:flex;flex-direction:column;align-items:flex-end}
-.cv-b{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border:0;border-radius:99px;background:linear-gradient(180deg,#707559,#52573e);color:#fff8ea;font:700 14px/1 Arial,sans-serif;box-shadow:0 12px 30px rgba(70,45,28,.3);cursor:pointer}
+.cv-b{display:flex;align-items:center;gap:7px;min-height:48px;padding:0 20px;border:0;border-radius:99px;background:linear-gradient(180deg,#707559,#52573e);color:#fff8ea;font:700 14px/1 Arial,sans-serif;box-shadow:0 12px 30px rgba(70,45,28,.3);cursor:pointer}
 .cv-b i{width:9px;height:14px;border-radius:50% 50% 48% 48%/68% 68% 34% 34%;background:radial-gradient(circle at 50% 78%,#fff8d8 0 22%,#ffc65a 50%,#e8842a)}
 .cv.on .cv-b{display:none}.cv-p{width:min(390px,calc(100vw - 24px));height:min(600px,calc(100dvh - 130px));display:flex;flex-direction:column;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:0 28px 80px rgba(60,40,20,.36)}
 .cv-t{display:flex;align-items:center;justify-content:space-between;padding:14px 10px 12px 22px;border-bottom:1px solid var(--line)}.cv-t p{margin:0;font:400 22px/1.15 Georgia,serif}.cv-t button{width:44px;height:44px;border:0;background:none;color:var(--ink);font:26px/1 Arial;cursor:pointer}
@@ -26,7 +26,7 @@
   // Conversa
   const conversa = [], id = crypto.randomUUID ? crypto.randomUUID() : ''; let ocupado = false;
   const raiz = el('div', 'cv'), abrir = el('button', 'cv-b'), p = el('section', 'cv-p'); p.hidden = true; p.id = 'conversa'; p.setAttribute('aria-label', 'Conversa com a Alura');
-  abrir.type = 'button'; abrir.setAttribute('aria-expanded', 'false'); abrir.setAttribute('aria-controls', 'conversa'); abrir.append(el('i'), 'Converse com a Alura');
+  abrir.type = 'button'; abrir.setAttribute('aria-expanded', 'false'); abrir.setAttribute('aria-controls', 'conversa'); abrir.append(el('i'), 'Converse', el('span', null, 'com a Alura')); abrir.setAttribute('aria-label', 'Converse com a Alura');
   const topo = el('div', 'cv-t'), x = el('button', null, '×'); x.type = 'button'; x.setAttribute('aria-label', 'Fechar conversa'); topo.append(el('p', null, 'Converse com a Alura'), x);
   const lista = el('div', 'cv-l'); lista.setAttribute('role', 'log'); lista.setAttribute('aria-live', 'polite');
   const f = el('form', 'cv-f'), campo = el('textarea'), ok = el('button', null, 'Enviar'); campo.maxLength = 1200; campo.placeholder = 'Escreva aqui'; campo.setAttribute('aria-label', 'Sua mensagem'); ok.type = 'submit'; f.append(campo, ok);
@@ -37,6 +37,7 @@
   fala('a', 'Oi! Que momento você quer reservar hoje?');
   const alterna = v => { p.hidden = !v; raiz.classList.toggle('on', v); abrir.setAttribute('aria-expanded', String(v)); v ? campo.focus() : abrir.focus(); };
   abrir.onclick = () => alterna(true); x.onclick = () => alterna(false);
+  document.addEventListener('click', e => { if (e.target.closest('[data-conversa]')) alterna(true); });
   p.addEventListener('keydown', e => { if (e.key === 'Escape') alterna(false); });
   campo.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); f.requestSubmit(); } });
   const FORA = 'Não consegui responder agora. Pode chamar a Jenifer pelo WhatsApp, aqui embaixo.';

@@ -1,0 +1,109 @@
+/* Camada visual do catálogo Alura (dez/2026): mesmo texto, mesma ordem, mesmas cores da marca. */
+@font-face{font-family:Alura;src:url(fontes/gelasio-latin-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Alura;font-style:italic;src:url(fontes/gelasio-latin-wght-italic.woff2) format("woff2");font-weight:400 700;font-display:swap}
+body,.title,.chapter-name,.chapter-sub,.quote,.conta,.catalog-card h3,.spray-card h3,.pd h3,.pack-card h3,.cv-t p,#gav h2,dialog .title{font-family:Alura,Georgia,serif!important}
+.title,.chapter-name{font-weight:400!important;letter-spacing:-.012em!important;text-wrap:balance}
+body{overflow-x:clip;background:#eee0ca!important}
+.section{background:transparent}
+
+/* Abertura: a luz da janela e os três aromas da casa */
+#inicio{min-height:100svh!important;padding:0!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);background:#ecdcc3!important;border:0!important;overflow:hidden}
+#inicio .foto{order:2;position:relative;min-height:100%;background:url(assets/atmos-colecao.webp) 50% 58%/cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24%);mask-image:linear-gradient(90deg,transparent,#000 24%)}
+#inicio .container{align-self:center;transform:none!important;padding:40px 24px 130px}
+#inicio .brand-logo{width:236px!important}
+@media(max-width:860px){#inicio{grid-template-columns:1fr!important;grid-template-rows:minmax(0,1fr) auto;min-height:calc(100svh - 10px)!important}#inicio .foto{order:0;min-height:49svh;background-position:50% 62%;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}#inicio .container{padding:0 22px 112px;margin-top:-74px;z-index:1}#inicio .brand-logo{width:148px!important}#inicio .hero-actions{margin-top:20px!important}}
+
+/* Diminua a luz: a própria frase vira o controle */
+#ritual{--n:0;padding:clamp(70px,11vw,130px) 24px clamp(80px,11vw,140px)!important;border:0!important;background:color-mix(in oklab,#f3e6d0,#1d110a calc(var(--n)*100%))!important;transition:background .25s linear}
+#ritual::before{display:none!important}
+#ritual .panel{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;max-width:1060px!important;width:100%;margin:auto;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px clamp(30px,7vw,90px);text-align:left!important;align-items:center}
+#ritual .txt>*{text-align:left!important;margin-inline:0!important}
+#ritual .title{font-size:clamp(40px,6.6vw,76px)!important;line-height:1.04!important}
+#ritual.noite .title{color:#fbe9cb!important}#ritual.noite .copy{color:#e3cdb0!important}#ritual.noite .quote{color:#efbf7d!important}#ritual.noite .kicker{color:#d6b98d!important}
+.pavio{position:relative;height:340px;display:grid;place-items:end center}
+.pavio svg{width:230px;height:auto;overflow:visible;position:relative}
+.pavio::before{content:"";position:absolute;left:50%;top:96px;width:620px;height:620px;margin:-310px 0 0 -310px;border-radius:50%;background:radial-gradient(#ffb547cc,#ff9d2e44 26%,transparent 66%);opacity:calc(var(--n)*.95);transform:scale(calc(.5 + var(--n)*.6));pointer-events:none}
+.chamao{transform-box:fill-box;transform-origin:50% 100%;scale:calc(.12 + var(--n)*.95);opacity:min(1,calc(var(--n)*7))}
+.chamao g{transform-box:fill-box;transform-origin:50% 100%;animation:danca 2.6s ease-in-out infinite alternate}
+@keyframes danca{0%{transform:rotate(-2.5deg) scaleY(.97)}45%{transform:rotate(1.5deg) scaleY(1.06)}100%{transform:rotate(3deg) scaleY(.99)}}
+.luz{display:flex;align-items:center;gap:16px;max-width:420px;margin:30px 0 0!important}
+.luz svg{width:26px;flex:none;color:#8a6b48}.noite .luz svg{color:#efbf7d}
+.luz input{-webkit-appearance:none;appearance:none;flex:1;min-width:0;height:44px;background:none;cursor:grab;margin:0}
+.luz input::-webkit-slider-runnable-track{height:6px;border-radius:9px;background:linear-gradient(90deg,#fff8e8,#d9b483 50%,#5b3b22);box-shadow:0 0 0 1px #a9835644}
+.luz input::-moz-range-track{height:6px;border-radius:9px;background:linear-gradient(90deg,#fff8e8,#d9b483 50%,#5b3b22);box-shadow:0 0 0 1px #a9835644}
+.luz input::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-14px;border-radius:50%;border:3px solid #fff4df;background:#e39a3c;box-shadow:0 4px 14px #0005}
+.luz input::-moz-range-thumb{width:28px;height:28px;border-radius:50%;border:3px solid #fff4df;background:#e39a3c;box-shadow:0 4px 14px #0005}
+@media(max-width:760px){#ritual .panel{grid-template-columns:1fr}.pavio{order:2;height:270px;margin-top:6px}.pavio svg{width:190px}.pavio::before{top:80px}.luz{max-width:none}}
+
+/* Livro de aromas: cada capítulo tem a cor do seu cheiro */
+.livro{position:relative;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.livro::-webkit-scrollbar{display:none}
+.livro>.section{--f:#eadbc6;--t:#2d2118;--s:#6f5b49;--q:#76583e;flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;scroll-margin-top:0;border:0!important;padding:0!important;background:var(--f)!important;color:var(--t)}
+.livro>.section::before{display:none!important}
+.livro .chapter-wrap{width:100%!important;max-width:none!important;margin:0!important;padding:0!important;min-height:min(820px,100svh);display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:0!important;align-items:stretch!important}
+.livro .chapter-wrap>div:last-child{align-self:center;padding:64px clamp(28px,6vw,104px) 118px;max-width:720px}
+.livro .product-photo{border-radius:0!important;border:0!important;box-shadow:none!important;height:100%;min-height:420px}
+.livro .product-photo img{width:100%;height:100%!important;aspect-ratio:auto!important;object-fit:cover!important}
+.livro .chapter-name{font-size:clamp(52px,7vw,104px)!important;line-height:.95!important;color:var(--t)!important}
+.livro .chapter-sub{color:var(--q)!important}.livro .copy,.livro .price{color:var(--s)!important}.livro .quote{color:var(--q)!important}.livro .kicker{color:var(--s)!important}
+.livro .notes{background:none!important;border-color:color-mix(in srgb,var(--t) 38%,transparent)!important;color:var(--t)!important}
+.livro .junta{color:var(--t)!important}.livro .eco{color:var(--s)}
+#vela-aura{--f:#e9c3b1;--s:#5d3d31;--q:#7c3f33}
+#vela-oceano{--f:#1f2f49;--t:#f5ecdd;--s:#cdd3dc;--q:#f0d3a4}
+#vela-rubi{--f:#6f1420;--t:#fbeadb;--s:#efcfc6;--q:#f6c98e}
+#vespera{--f:#23130b;--t:#f7e7cd;--s:#d8c2a4;--q:#e6bd85}
+#bruma{--f:#b9c6ba;--s:#3f4b42;--q:#46584a}
+#caramelatto{--f:#5a2816;--t:#fbe8d0;--s:#eac9ac;--q:#f3bd7c}
+#gaia{--f:#3c4729;--t:#f3efd9;--s:#d3d6b8;--q:#e6cf8e}
+.livro .btn.dark,.livro .btn.ghost{background:transparent!important;border:1px solid color-mix(in srgb,var(--t) 45%,transparent)!important;color:var(--t)!important;box-shadow:none!important}
+.livro .btn.gold{background:var(--t)!important;color:var(--f)!important;box-shadow:none!important;border:0!important}
+.eco{display:flex;align-items:center;gap:8px;margin:0 0 6px;font:400 14px/1.4 Arial,sans-serif}.eco svg{width:18px;flex:none}
+.paleta{position:relative;z-index:2;display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:-74px;padding:0 12px 22px;pointer-events:none}
+.paleta a{pointer-events:auto;display:flex;align-items:center;gap:9px;min-height:44px;padding:0 15px 0 11px;border-radius:99px;background:#fbf1dfee;color:#2d2118;font:700 12.5px/1 Arial,sans-serif;box-shadow:0 6px 18px #0002}
+.paleta i{width:17px;height:17px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px #0002}.paleta a[aria-current=true]{background:#2d2118;color:#fbf1df}
+.paleta a[aria-current=true] i{box-shadow:0 0 0 2px #fbf1df}
+@media(max-width:860px){.livro .chapter-wrap{grid-template-columns:1fr!important;grid-template-rows:auto 1fr;min-height:0}.livro .product-photo{min-height:0;height:min(100vw,52svh)}.livro .product-photo img{object-position:50% 74%!important}.livro .chapter-wrap>div:last-child{align-self:start;padding:30px 24px 104px}.livro .chapter-name{font-size:clamp(46px,13.4vw,70px)!important}.livro .quote{margin-top:20px!important;font-size:23px!important}.livro .chapter-actions{margin-top:14px!important}.livro .btn.dark{display:none!important}.paleta{gap:5px;margin-top:-68px;padding-bottom:18px}.paleta a{padding:0 11px 0 9px;font-size:11.5px}}
+
+/* Vitrines: cartões tingidos pela cor do aroma */
+.catalog-card{border:0!important;background:color-mix(in oklab,var(--c,#b3834f) 20%,#fbf2e1)!important;box-shadow:none!important;transition:transform .35s,background .35s}
+.catalog-card:hover{background:color-mix(in oklab,var(--c,#b3834f) 34%,#fbf2e1)!important}
+.catalog-card h3{font-weight:400!important;letter-spacing:.01em}
+.spray-card{border:0!important;background:color-mix(in oklab,var(--c) 16%,#fbf2e1)!important;box-shadow:none!important}
+
+/* O pote volta: sustentabilidade em página inteira */
+#refil{border:0!important;background:#48502f!important;padding:clamp(76px,10vw,130px) 24px clamp(90px,11vw,150px)!important}#refil::before{display:none!important}
+#refil .panel{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;max-width:1140px!important;width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,90px);align-items:center}
+#refil .title{color:#fbf1da!important;font-size:clamp(40px,5.6vw,72px)!important}#refil .copy{color:#dfe0c5!important}#refil .copy strong{color:#fff8e4!important}#refil .kicker{color:#cfd3a8!important}
+#refil .btn.gold{background:#fbf1da!important;color:#39401f!important;box-shadow:none!important}
+.volta{position:relative;width:min(100%,470px);aspect-ratio:1;margin:auto}
+.volta>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.volta .arco{stroke-dasharray:100;stroke-dashoffset:calc(100 - var(--p)*25);transition:stroke-dashoffset .9s cubic-bezier(.3,.8,.3,1)}
+.volta .passo{position:absolute;width:104px;height:56px;margin:-28px 0 0 -52px;border:0;border-radius:99px;background:#5d6640;color:#f4efd3;font:400 21px/1 Alura,Georgia,serif;cursor:pointer;transition:background .3s,color .3s}
+.volta .passo[aria-pressed=true]{background:#fbf1da;color:#39401f}
+.volta .meio{position:absolute;inset:21%;display:grid;place-content:center;justify-items:center;text-align:center;gap:12px}
+.volta .meio svg{width:104px}.volta .cera{transform-box:fill-box;transform-origin:50% 100%;transition:transform .9s cubic-bezier(.3,.8,.3,1)}
+.volta .meio p{margin:0;min-height:4.4em;font:400 16px/1.45 Arial,sans-serif;color:#f1ecd2;max-width:230px}
+.provas{list-style:none;margin:clamp(46px,6vw,80px) auto 0;padding:0;max-width:1140px;width:100%;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #fbf1da3d}
+.provas li{padding:24px 20px 0 0}.provas b{display:block;font:400 clamp(21px,2.2vw,27px)/1.15 Alura,Georgia,serif;color:#fbf1da;margin-bottom:8px}.provas span{font:400 15px/1.5 Arial,sans-serif;color:#d6d9b6}
+@media(max-width:860px){#refil .panel{grid-template-columns:1fr}.provas{grid-template-columns:1fr 1fr;row-gap:4px}.volta .passo{width:92px;height:50px;margin:-25px 0 0 -46px;font-size:19px}}
+
+/* Quem faz e quem já acendeu */
+#quem .panel{background:none!important;border:0!important;box-shadow:none!important;max-width:900px!important}
+#quem .title{font-size:clamp(44px,7vw,84px)!important}#quem .conta{font-size:clamp(40px,8vw,82px)!important;line-height:1.02!important;margin:34px auto!important}
+#clientes .pack-grid{gap:22px!important}.fala-c{border:0!important;box-shadow:none!important;background:#fbf2e1!important}
+#pf .volta-pote{margin:0 0 10px!important;color:#4d5530!important}
+
+/* Rodapé */
+.pe{padding:44px 24px 150px;background:#2d2118;color:#dcc8ab;text-align:center;font:400 14.5px/1.75 Arial,sans-serif}
+.pe p{margin:0 auto;max-width:640px}.pe .marca{font:400 26px/1.2 Alura,Georgia,serif;letter-spacing:.22em;color:#fbf1da;margin-bottom:12px}.pe a{color:#fbf1da;text-underline-offset:4px;display:inline-block;padding:9px 6px}.pe .sap{margin-top:18px;padding-top:18px;border-top:1px solid #dcc8ab33}
+.bottom-nav{z-index:43}
+@media(prefers-reduced-motion:reduce){.chamao g{animation:none}.livro,html{scroll-behavior:auto!important}*{transition:none!important}}
+.livro .chapter-wrap>*{min-width:0}
+.livro .chapter-name{font-size:clamp(48px,5.4vw,84px)!important}
+#caramelatto .chapter-name,#bruma .chapter-name{font-size:clamp(38px,4.6vw,70px)!important}
+@media(max-width:860px){.livro .chapter-name{font-size:clamp(44px,13vw,68px)!important}#caramelatto .chapter-name{font-size:clamp(34px,11.6vw,62px)!important}#bruma .chapter-name{font-size:clamp(34px,11vw,60px)!important}#refil .panel>*{min-width:0}.volta{width:min(100% - 76px,420px)}.volta .meio{inset:16%}.volta .meio p{font-size:15px}}
+body{padding-bottom:0!important}
+.falar{margin:0 0 6px;text-align:center}
+@media(max-width:640px){.cv{bottom:100px}.cv-b{min-height:46px;padding:0 16px;font-size:13px}.cv-b span{display:none}}
+.volta{width:min(100% - 104px,470px)}
+@media(max-width:350px){.catalog-grid{grid-template-columns:minmax(0,1fr)!important}.catalog-card{grid-template-columns:72px minmax(0,1fr)!important}.catalog-thumb{width:72px!important;height:72px!important}.catalog-card .btn{padding-inline:8px!important;white-space:normal}}
