@@ -13,28 +13,6 @@ body{overflow-x:clip;background:#eee0ca!important}
 #inicio .brand-logo{width:236px!important}
 @media(max-width:860px){#inicio{grid-template-columns:1fr!important;grid-template-rows:minmax(0,1fr) auto;min-height:calc(100svh - 10px)!important}#inicio .foto{order:0;min-height:49svh;background-position:50% 62%;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}#inicio .container{padding:0 22px 112px;margin-top:-74px;z-index:1}#inicio .brand-logo{width:148px!important}#inicio .hero-actions{margin-top:20px!important}}
 
-/* Diminua a luz: a própria frase vira o controle */
-#ritual{--n:0;padding:clamp(70px,11vw,130px) 24px clamp(80px,11vw,140px)!important;border:0!important;background:color-mix(in oklab,#f3e6d0,#1d110a calc(var(--n)*100%))!important;transition:background .25s linear}
-#ritual::before{display:none!important}
-#ritual .panel{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;max-width:1060px!important;width:100%;margin:auto;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px clamp(30px,7vw,90px);text-align:left!important;align-items:center}
-#ritual .txt>*{text-align:left!important;margin-inline:0!important}
-#ritual .title{font-size:clamp(40px,6.6vw,76px)!important;line-height:1.04!important}
-#ritual.noite .title{color:#fbe9cb!important}#ritual.noite .copy{color:#e3cdb0!important}#ritual.noite .quote{color:#efbf7d!important}#ritual.noite .kicker{color:#d6b98d!important}
-.pavio{position:relative;height:340px;display:grid;place-items:end center}
-.pavio svg{width:230px;height:auto;overflow:visible;position:relative}
-.pavio::before{content:"";position:absolute;left:50%;top:96px;width:620px;height:620px;margin:-310px 0 0 -310px;border-radius:50%;background:radial-gradient(#ffb547cc,#ff9d2e44 26%,transparent 66%);opacity:calc(var(--n)*.95);transform:scale(calc(.5 + var(--n)*.6));pointer-events:none}
-.chamao{transform-box:fill-box;transform-origin:50% 100%;scale:calc(.12 + var(--n)*.95);opacity:min(1,calc(var(--n)*7))}
-.chamao g{transform-box:fill-box;transform-origin:50% 100%;animation:danca 2.6s ease-in-out infinite alternate}
-@keyframes danca{0%{transform:rotate(-2.5deg) scaleY(.97)}45%{transform:rotate(1.5deg) scaleY(1.06)}100%{transform:rotate(3deg) scaleY(.99)}}
-.luz{display:flex;align-items:center;gap:16px;max-width:420px;margin:30px 0 0!important}
-.luz svg{width:26px;flex:none;color:#8a6b48}.noite .luz svg{color:#efbf7d}
-.luz input{-webkit-appearance:none;appearance:none;flex:1;min-width:0;height:44px;background:none;cursor:grab;margin:0}
-.luz input::-webkit-slider-runnable-track{height:6px;border-radius:9px;background:linear-gradient(90deg,#fff8e8,#d9b483 50%,#5b3b22);box-shadow:0 0 0 1px #a9835644}
-.luz input::-moz-range-track{height:6px;border-radius:9px;background:linear-gradient(90deg,#fff8e8,#d9b483 50%,#5b3b22);box-shadow:0 0 0 1px #a9835644}
-.luz input::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-14px;border-radius:50%;border:3px solid #fff4df;background:#e39a3c;box-shadow:0 4px 14px #0005}
-.luz input::-moz-range-thumb{width:28px;height:28px;border-radius:50%;border:3px solid #fff4df;background:#e39a3c;box-shadow:0 4px 14px #0005}
-@media(max-width:760px){#ritual .panel{grid-template-columns:1fr}.pavio{order:2;height:270px;margin-top:6px}.pavio svg{width:190px}.pavio::before{top:80px}.luz{max-width:none}}
-
 /* Livro de aromas: cada capítulo tem a cor do seu cheiro */
 .livro{position:relative;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 .livro::-webkit-scrollbar{display:none}
@@ -58,12 +36,10 @@ body{overflow-x:clip;background:#eee0ca!important}
 .livro .btn.dark,.livro .btn.ghost{background:transparent!important;border:1px solid color-mix(in srgb,var(--t) 45%,transparent)!important;color:var(--t)!important;box-shadow:none!important}
 .livro .btn.gold{background:var(--t)!important;color:var(--f)!important;box-shadow:none!important;border:0!important}
 .eco{display:flex;align-items:center;gap:8px;margin:0 0 6px;font:400 14px/1.4 Arial,sans-serif}.eco svg{width:18px;flex:none}
-.paleta{position:relative;z-index:2;display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:-74px;padding:0 12px 22px;pointer-events:none}
 .paleta a{pointer-events:auto;display:flex;align-items:center;gap:9px;min-height:44px;padding:0 15px 0 11px;border-radius:99px;background:#fbf1dfee;color:#2d2118;font:700 12.5px/1 Arial,sans-serif;box-shadow:0 6px 18px #0002}
 .paleta i{width:17px;height:17px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px #0002}.paleta a[aria-current=true]{background:#2d2118;color:#fbf1df}
 .paleta a[aria-current=true] i{box-shadow:0 0 0 2px #fbf1df}
-@media(max-width:860px){.livro .chapter-wrap{grid-template-columns:1fr!important;grid-template-rows:auto 1fr;min-height:0}.livro .product-photo{min-height:0;height:min(100vw,52svh)}.livro .product-photo img{object-position:50% 74%!important}.livro .chapter-wrap>div:last-child{align-self:start;padding:30px 24px 104px}.livro .chapter-name{font-size:clamp(46px,13.4vw,70px)!important}.livro .quote{margin-top:20px!important;font-size:23px!important}.livro .chapter-actions{margin-top:14px!important}.livro .btn.dark{display:none!important}.paleta{gap:5px;margin-top:-68px;padding-bottom:18px}.paleta a{padding:0 11px 0 9px;font-size:11.5px}}
-
+@media(max-width:860px){.livro .chapter-wrap{grid-template-columns:1fr!important;grid-template-rows:auto 1fr;min-height:0}.livro .product-photo{min-height:0;height:min(100vw,52svh)}.livro .product-photo img{object-position:50% 74%!important}.livro .chapter-wrap>div:last-child{align-self:start;padding:30px 24px 104px}.livro .chapter-name{font-size:clamp(46px,13.4vw,70px)!important}.livro .quote{margin-top:20px!important;font-size:23px!important}.livro .chapter-actions{margin-top:14px!important}.livro .btn.dark{display:none!important}}
 /* Vitrines: cartões tingidos pela cor do aroma */
 .catalog-card{border:0!important;background:color-mix(in oklab,var(--c,#b3834f) 20%,#fbf2e1)!important;box-shadow:none!important;transition:transform .35s,background .35s}
 .catalog-card:hover{background:color-mix(in oklab,var(--c,#b3834f) 34%,#fbf2e1)!important}
@@ -97,13 +73,128 @@ body{overflow-x:clip;background:#eee0ca!important}
 .pe{padding:44px 24px 150px;background:#2d2118;color:#dcc8ab;text-align:center;font:400 14.5px/1.75 Arial,sans-serif}
 .pe p{margin:0 auto;max-width:640px}.pe .marca{font:400 26px/1.2 Alura,Georgia,serif;letter-spacing:.22em;color:#fbf1da;margin-bottom:12px}.pe a{color:#fbf1da;text-underline-offset:4px;display:inline-block;padding:9px 6px}.pe .sap{margin-top:18px;padding-top:18px;border-top:1px solid #dcc8ab33}
 .bottom-nav{z-index:43}
-@media(prefers-reduced-motion:reduce){.chamao g{animation:none}.livro,html{scroll-behavior:auto!important}*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.livro,html{scroll-behavior:auto!important}*{transition:none!important}}
 .livro .chapter-wrap>*{min-width:0}
 .livro .chapter-name{font-size:clamp(48px,5.4vw,84px)!important}
 #caramelatto .chapter-name,#bruma .chapter-name{font-size:clamp(38px,4.6vw,70px)!important}
 @media(max-width:860px){.livro .chapter-name{font-size:clamp(44px,13vw,68px)!important}#caramelatto .chapter-name{font-size:clamp(34px,11.6vw,62px)!important}#bruma .chapter-name{font-size:clamp(34px,11vw,60px)!important}#refil .panel>*{min-width:0}.volta{width:min(100% - 76px,420px)}.volta .meio{inset:16%}.volta .meio p{font-size:15px}}
 body{padding-bottom:0!important}
 .falar{margin:0 0 6px;text-align:center}
-@media(max-width:640px){.cv{bottom:100px}.cv-b{min-height:46px;padding:0 16px;font-size:13px}.cv-b span{display:none}}
 .volta{width:min(100% - 104px,470px)}
 @media(max-width:350px){.catalog-grid{grid-template-columns:minmax(0,1fr)!important}.catalog-card{grid-template-columns:72px minmax(0,1fr)!important}.catalog-thumb{width:72px!important;height:72px!important}.catalog-card .btn{padding-inline:8px!important;white-space:normal}}
+
+/* ===== Versão 8: vela real, menus suspensos, passagens suaves e celular ===== */
+@property --f{syntax:"<color>";inherits:true;initial-value:#eee0ca}
+@property --cor{syntax:"<color>";inherits:true;initial-value:#c9a673}
+html{overflow-x:clip}
+.section{border-top:0!important;border-bottom:0!important}.section::before,.section::after{display:none!important}
+
+html .section.section.section{border-top:0!important;border-bottom:0!important}
+/* Vela de verdade: a mesma mesa, de dia e à luz da chama */
+#ritual{--n:0;position:relative;isolation:isolate;overflow:clip;padding:0 24px!important;min-height:clamp(620px,56.25vw,1000px);display:grid!important;align-items:center;background:#2a190e!important}
+.cena{position:absolute;inset:0;z-index:-1}
+.cena picture,.cena img{position:absolute;inset:0;width:100%;height:100%}
+.cena img{object-fit:cover;object-position:0 100%}
+.cena .noite{opacity:var(--n)}
+.cena::after{content:"";position:absolute;inset:0;background:linear-gradient(#eee0ca,#e3cba6b8 4.5%,#c9995a55 9.5%,#a86f3300 17%,#a86f3300 86%,#c9995a55 92%,#e3cba6b8 96%,#eee0ca);pointer-events:none}
+.fogo,.halo{position:absolute;pointer-events:none}
+.fogo{mix-blend-mode:screen}
+.halo{width:var(--h);height:var(--h);margin:calc(var(--h)/-2);border-radius:50%;background:radial-gradient(#ffc46b66,#ff9d3a26 34%,transparent 68%);mix-blend-mode:screen;opacity:var(--n);animation:respira 3.1s ease-in-out infinite alternate}
+@keyframes respira{0%{scale:.96}38%{scale:1.03}61%{scale:.99}100%{scale:1.05}}
+#ritual .container{width:min(1180px,100%)}
+#ritual .panel{background:none!important;border:0!important;box-shadow:none!important;padding:110px 0 120px!important;margin-left:auto!important;margin-right:0!important;max-width:620px!important;text-align:left!important}
+#ritual .txt>*{text-align:left!important;margin-inline:0!important}
+#ritual .title{font-size:clamp(38px,4.7vw,68px)!important;line-height:1.05!important}
+#ritual .title,#ritual .copy,#ritual .quote,#ritual .kicker{transition:color .5s}
+#ritual.noite .title{color:#fdeccd!important}#ritual.noite .copy{color:#f4dfc0!important}#ritual.noite .quote{color:#ffd293!important}#ritual.noite .kicker{color:#efd2a2!important}
+.luz{display:flex;align-items:center;gap:16px;max-width:420px;margin:26px 0 0!important}
+.luz svg{width:24px;flex:none;color:#7a5a38}.noite .luz svg{color:#ffd293}
+.luz input{-webkit-appearance:none;appearance:none;flex:1;min-width:0;height:48px;background:none;cursor:grab;margin:0}
+.luz input::-webkit-slider-runnable-track{height:3px;border-radius:9px;background:linear-gradient(90deg,#a67c4c,#ffcf8c)}
+.luz input::-moz-range-track{height:3px;border-radius:9px;background:linear-gradient(90deg,#a67c4c,#ffcf8c)}
+.luz input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-11.5px;border-radius:50%;border:0;background:radial-gradient(circle at 50% 45%,#fffbe9,#ffd58c 42%,#f0a047);box-shadow:0 0 0 7px #ffc46b33,0 0 calc(8px + var(--n)*34px) #ffb04f}
+.luz input::-moz-range-thumb{width:26px;height:26px;border-radius:50%;border:0;background:radial-gradient(circle at 50% 45%,#fffbe9,#ffd58c 42%,#f0a047);box-shadow:0 0 0 7px #ffc46b33,0 0 calc(8px + var(--n)*34px) #ffb04f}
+
+/* Menu suspenso de aromas, com as ondas que fogem do dedo */
+.linha{--f:#eee0ca;transition:--f .7s,--cor .7s}
+.palco{--cor:#e2a18d;position:relative;margin:26px calc(50% - 50vw) 0;padding:0 20px;transition:--cor .7s;touch-action:pan-y}
+.ondas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.palco>.ondas{inset:-90px 0 -40px;height:calc(100% + 130px);-webkit-mask-image:linear-gradient(transparent,#000 24%,#000 72%,transparent);mask-image:linear-gradient(transparent,#000 24%,#000 72%,transparent)}
+.fila{position:relative;display:flex;justify-content:center;align-items:flex-end;gap:clamp(8px,4vw,70px);height:clamp(230px,29vw,400px);max-width:1040px;margin:auto}
+.fila button{position:relative;flex:0 1 210px;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:14px;height:100%;padding:0 0 6px;border:0;background:none;color:#4a3727;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fr{position:relative;display:grid;place-items:end center;transform-origin:50% 100%;scale:.66;translate:calc(var(--mx,0)*1px) calc(var(--my,0)*1px);transition:scale .6s cubic-bezier(.2,1.3,.4,1),translate .35s ease-out}
+.fr img{display:block;max-width:100%;height:clamp(150px,21vw,300px);width:auto;object-fit:contain;animation:boia 5.5s ease-in-out calc(var(--d)*-1.7s) infinite alternate}
+#lancamento .fr img{height:clamp(210px,26vw,360px)}
+.fr::after{content:"";position:absolute;left:8%;right:8%;bottom:-9px;height:17px;border-radius:50%;background:radial-gradient(closest-side,#3a23145e,transparent)}
+@keyframes boia{to{transform:translateY(-9px)}}
+.fila button:hover .fr{scale:.76}.fila button[aria-selected=true] .fr{scale:1}
+.fila b{font:400 clamp(12.5px,1.35vw,19px)/1.1 Alura,Georgia,serif;letter-spacing:.06em;padding:9px 15px;border-radius:99px;transition:background .4s,color .4s;white-space:nowrap}
+.fila button[aria-selected=true] b{background:#2d2118;color:#fbf1df}
+.fila button:focus-visible{outline:0}.fila button:focus-visible b{outline:2px solid #2d2118;outline-offset:3px}
+.fichas{position:relative;max-width:560px;margin:26px auto 0;text-align:center}
+.ficha:not([hidden]){animation:chega .55s cubic-bezier(.2,.8,.3,1)}
+@keyframes chega{from{opacity:0;transform:translateY(14px)}}
+.ficha h3{display:none}.ficha p{margin:0 auto 10px;max-width:46ch;font:400 16.5px/1.6 Arial,sans-serif;color:#5b4838}
+.ficha .catalog-price,.ficha .spray-format{font:700 15px/1.4 Arial,sans-serif!important;color:#2d2118!important;letter-spacing:0!important;text-transform:none!important}
+.ficha .tag{font:italic 400 clamp(22px,2.4vw,30px)/1.25 Alura,Georgia,serif!important;color:#4a3727!important}
+.ficha .catalog-cta{display:flex;justify-content:center;margin-top:16px}.ficha .btn{width:auto;min-width:230px}
+#lancamento .fichas{max-width:980px}
+#lancamento .ficha:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,4vw,56px);align-items:center;text-align:left}
+#lancamento .ficha p{margin-inline:0}#lancamento .spray-body>*{margin-top:0!important;margin-bottom:10px!important}#lancamento .spray-notes{font:400 15px/1.4 Arial,sans-serif!important;min-height:0!important;letter-spacing:0!important;text-transform:none!important}#lancamento .ficha .tag{min-height:0!important}.foto-f img{display:block;width:100%;aspect-ratio:5/4;object-fit:cover;object-position:50% 62%;border-radius:22px}
+.ficha .spray-body{padding:0!important;background:none!important}.ficha .junta{text-align:left}
+.linha>.section{padding-bottom:0!important;background:linear-gradient(#eee0ca00 62%,color-mix(in oklab,var(--f) 34%,#eee0ca) 84%,var(--f))!important}
+.linha>.section::after{content:""!important;display:block!important;position:static!important;height:clamp(90px,11vw,170px);width:auto!important;background:none!important;border:0!important}
+.sai{height:clamp(110px,14vw,210px);margin-top:-1px;background:linear-gradient(var(--f),color-mix(in oklab,var(--f) 52%,#eee0ca) 42%,color-mix(in oklab,var(--f) 14%,#eee0ca) 74%,#eee0ca)}
+.capitulos{position:relative;background:var(--f)}
+.livro>.section{background:transparent!important}
+.livro .product-photo{-webkit-mask-image:linear-gradient(90deg,#000 70%,transparent),linear-gradient(transparent,#000 20%,#000 78%,transparent);mask-image:linear-gradient(90deg,#000 70%,transparent),linear-gradient(transparent,#000 20%,#000 78%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
+.livro .product-photo img{object-position:50% 60%!important}
+.livro .chapter-wrap{min-height:min(740px,92svh)}
+
+/* Atalho suspenso que acompanha o capítulo */
+.paleta{position:sticky;bottom:max(18px,env(safe-area-inset-bottom));z-index:6;display:flex;width:max-content;max-width:calc(100% - 24px);gap:4px;margin:-86px auto 0;padding:6px;border-radius:99px;background:#fdf6e8d9;-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);box-shadow:0 14px 40px #1d110a40,inset 0 0 0 1px #ffffff80}
+.capitulos::after{content:"";display:block;height:26px}
+.paleta a{display:flex;align-items:center;gap:8px;height:50px;padding:0 7px;border-radius:99px;color:#2d2118;font:400 14px/1 Alura,Georgia,serif;letter-spacing:.05em;text-decoration:none;transition:background .35s,color .35s}
+.paleta img{width:38px;height:38px;object-fit:contain;transition:transform .35s cubic-bezier(.2,1.5,.4,1)}.paleta a:hover img{transform:translateY(-5px) scale(1.18)}
+.paleta span{line-height:1.7;max-width:0;overflow:hidden;opacity:0;transition:max-width .5s,opacity .4s}
+.paleta a[aria-current=true]{background:#2d2118;color:#fbf1df;padding-right:17px}.paleta a[aria-current=true] span{max-width:130px;opacity:1}
+
+/* Menu de baixo, solto da tela. Dentro dos capítulos, ele dá lugar ao menu de aromas */
+body.no-livro .bottom-nav{opacity:0!important;visibility:hidden;pointer-events:none}.bottom-nav{transition:opacity .35s,visibility .35s,transform .35s!important}.livro .junta{width:auto!important}.ficha .family{font:400 15px/1.4 Arial,sans-serif!important;letter-spacing:0!important;text-transform:none!important}
+.bottom-nav{height:70px!important;width:min(430px,calc(100% - 40px))!important;bottom:max(16px,env(safe-area-inset-bottom))!important;padding:7px!important;border:0!important;border-radius:99px!important;overflow:hidden;background:#fbf3e4c9!important;-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4)!important;box-shadow:0 22px 50px #2d211847,0 3px 10px #2d21181f,inset 0 1px 0 #fff,inset 0 0 0 1px #ffffff73!important}
+.bottom-nav .ondas{opacity:.62}
+.bottom-nav a{z-index:1;gap:4px!important;font:600 11.5px/1 Arial,sans-serif!important;border-radius:99px!important;background:none!important;transition:color .35s!important}
+.bottom-nav .ico{display:block;height:23px;transition:transform .4s cubic-bezier(.2,1.6,.4,1)}.bottom-nav .ico svg{width:23px;height:23px;display:block}
+.bottom-nav a:hover .ico,.bottom-nav a.active .ico{transform:translateY(-2px) scale(1.08)}
+.bottom-nav a.active,.bottom-nav a.active .ico{color:#fff4de!important}
+.marca-nav{position:absolute;z-index:0;top:7px;bottom:7px;left:0;width:var(--w,0px);transform:translateX(var(--x,0px));border-radius:99px;background:#4a3322;box-shadow:0 6px 16px #2d211840;transition:transform .55s cubic-bezier(.3,1.25,.4,1),width .4s}
+
+/* Sustentabilidade: entra e sai devagar */
+#refil{background:linear-gradient(#eee0ca,#48502f 150px,#48502f calc(100% - 150px),#eee0ca)!important;padding-block:clamp(210px,19vw,270px) clamp(200px,18vw,250px)!important}
+.pe{background:linear-gradient(#eee0ca,#2d2118 130px)!important;padding-top:180px!important}
+#conheca .media-panel{overflow:hidden}
+
+@media(min-width:861px){.paleta{margin-left:calc(25vw - 120px)}}
+@media(max-width:860px){
+ .section{padding-block:46px!important}.section .title{font-size:clamp(29px,8.200vw,38px)!important;line-height:1.1!important}.section .copy,.section .lead{font-size:15.5px!important;line-height:1.58!important}
+ .kicker{font-size:10.5px!important}.catalog-intro{margin-bottom:0!important}
+ #inicio{padding-top:0!important;grid-template-rows:auto auto!important;align-content:start!important}#inicio .foto{height:44svh;min-height:44svh!important}#inicio .brand-logo{width:128px!important}
+ #conheca .panel.text-panel{padding:24px 20px!important}#conheca .media-panel img{aspect-ratio:4/3!important;height:auto!important}
+ #ritual{padding:0 22px!important;min-height:max(800px,min(164vw,900px));align-items:start}
+ .cena img{object-position:50% 100%}
+ #ritual .panel{padding:70px 0 0!important;max-width:none!important}#ritual .title{font-size:clamp(31px,8.800vw,40px)!important}#ritual .copy{font-size:15px!important;margin-top:12px!important}#ritual .quote{font-size:19px!important;margin:12px 0 0!important}.luz{margin-top:8px!important;max-width:none}
+ .palco{padding:0 10px;margin-top:8px}.fila{height:206px;gap:0}.fila button{flex:1 1 0;gap:10px}.fr img{height:112px}#lancamento .fila{height:258px}#lancamento .fr img{height:184px}
+ .fila b{font-size:11.5px;letter-spacing:.02em;padding:8px 10px}.fr{scale:.7}.fr::after{height:11px;bottom:-6px}
+ #catalogo .fr{scale:.62}#catalogo .fila b{padding:8px 6px;font-size:10.5px}#catalogo .fila button[aria-selected=true]{flex-grow:1.35}#catalogo .fila button[aria-selected=true] .fr{scale:.94}
+ .fichas{margin-top:16px;padding:0 14px}.ficha p{font-size:15px;line-height:1.52}
+ #lancamento .ficha:not([hidden]){grid-template-columns:1fr;text-align:center;gap:14px}#lancamento .ficha p{margin-inline:auto}.foto-f{order:2}.foto-f img{aspect-ratio:16/10;border-radius:18px}.ficha .junta{text-align:center}
+ .livro .chapter-wrap{min-height:0}.livro .product-photo{height:min(66vw,34svh)!important;-webkit-mask-image:linear-gradient(transparent,#000 20%,#000 70%,transparent);mask-image:linear-gradient(transparent,#000 20%,#000 70%,transparent)}
+ .livro .chapter-wrap>div:last-child{padding:4px 24px 96px!important}.livro .chapter-name{font-size:clamp(34px,10vw,46px)!important}#caramelatto .chapter-name,#bruma .chapter-name{font-size:clamp(31px,9vw,40px)!important}
+ .livro .copy{font-size:15px!important;margin-top:10px!important}.livro .quote{font-size:19px!important;margin-top:12px!important}.livro .chapter-sub{font-size:16.5px!important;margin-top:4px!important}
+ .paleta{bottom:max(14px,env(safe-area-inset-bottom));margin:-78px auto 0;padding:5px;gap:2px}.livro .chapter-actions{padding-bottom:6px}#catalogo .fila b{white-space:normal;line-height:1.15;min-height:36px;display:grid;place-items:center}.paleta a{height:44px;font-size:13px}.paleta img{width:32px;height:32px}
+ .bottom-nav{height:62px!important;width:min(330px,calc(100% - 90px))!important;bottom:max(12px,env(safe-area-inset-bottom))!important}.bottom-nav a{font-size:10.5px!important}.bottom-nav .ico,.bottom-nav .ico svg{height:21px;width:21px}
+ .pack-grid{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px!important;margin-inline:-20px;padding:0 20px 14px;scrollbar-width:none}.pack-grid::-webkit-scrollbar{display:none}.pack-grid>*{flex:0 0 74%;scroll-snap-align:center}.pack-card img{aspect-ratio:4/3!important;height:auto!important;object-fit:cover}.pack-card h3{font-size:20px!important;line-height:1.2!important}.pack-card p{font-size:14.500px!important}
+ #quem .title{font-size:clamp(38px,11vw,50px)!important}#quem .conta{font-size:clamp(32px,9vw,42px)!important;margin:20px auto!important}
+ #refil{padding-block:170px 170px!important}.section .btn{min-height:46px}
+}
+@media(prefers-reduced-motion:reduce){.fr img,.halo,.ficha:not([hidden]){animation:none}}

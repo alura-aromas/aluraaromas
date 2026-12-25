@@ -20,22 +20,31 @@
 .cv-z{align-self:center;padding:9px 12px;font:700 14px/1.2 Arial,sans-serif;color:var(--brown);text-decoration:underline;text-underline-offset:4px}.cv-n{margin:0;padding:0 18px 13px;text-align:center;font:400 12px/1.4 Arial,sans-serif;color:var(--muted)}
 #pagar{width:100%;min-height:48px;margin-top:10px;border:0;cursor:pointer}#pagar+p{margin-bottom:0!important}
 #ob{margin:auto;width:min(460px,calc(100% - 24px));border-radius:26px;padding:34px 28px;text-align:center}#ob p{font:400 16px/1.55 Arial,sans-serif;color:var(--muted)}#ob .btn{display:flex;border:0}
+.cv-p:focus{outline:0}.cv-n button{border:0;background:none;padding:8px 4px;margin:-8px 0;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.cv-n span{display:block;margin-top:4px}
 @media(min-width:861px){.cv{right:24px;bottom:24px}.cv-p{height:min(620px,calc(100dvh - 48px))}}
-.cv.on{z-index:60}@media(max-width:640px){.cv.on{right:12px;bottom:12px;z-index:60}.cv-p{height:min(620px,calc(100dvh - 24px))}}`));
+.cv.on{z-index:60}
+@media(max-width:860px){.cv{right:14px;bottom:84px}.cv-b{width:50px;height:50px;min-height:0;padding:0;justify-content:center;font-size:0;gap:0}.cv-b span{display:none}.cv-b i{width:14px;height:21px}
+.cv.on{left:max(10px,calc(100vw - 440px));right:10px;bottom:calc(10px + var(--sobe,0px));align-items:stretch}.cv-p{width:auto;height:min(500px,calc(var(--alt,100dvh) - 20px));border-radius:22px}
+.cv-t{padding:4px 4px 4px 16px}.cv-t p{font-size:18px}.cv-l{padding:12px}.cv-m{font-size:15px;line-height:1.45;padding:10px 13px}.cv-f{padding:8px 10px 2px}.cv-f textarea{height:44px;padding:10px 12px}.cv-f button{min-width:70px}.cv-z{padding:9px 12px 7px;font-size:13px}.cv-n{padding:0 12px 9px;font-size:11px}}`));
 
   // Conversa
+  const toque = matchMedia('(pointer:coarse)').matches, vv = window.visualViewport;
+  // No celular o teclado só abre quando a pessoa toca no campo; aí a janela se ajusta ao espaço que sobra.
+  const encaixa = () => { if (!vv || !toque) return; const sobra = Math.max(0, innerHeight - vv.height - vv.offsetTop); raiz.style.setProperty('--sobe', sobra + 'px'); raiz.style.setProperty('--alt', vv.height + 'px'); lista.scrollTop = lista.scrollHeight; };
+  if (vv) { vv.addEventListener('resize', () => encaixa()); vv.addEventListener('scroll', () => encaixa()); }
   const conversa = [], id = crypto.randomUUID ? crypto.randomUUID() : ''; let ocupado = false;
-  const raiz = el('div', 'cv'), abrir = el('button', 'cv-b'), p = el('section', 'cv-p'); p.hidden = true; p.id = 'conversa'; p.setAttribute('aria-label', 'Conversa com a Alura');
+  const raiz = el('div', 'cv'), abrir = el('button', 'cv-b'), p = el('section', 'cv-p'); p.hidden = true; p.tabIndex = -1; p.id = 'conversa'; p.setAttribute('aria-label', 'Conversa com a Alura');
   abrir.type = 'button'; abrir.setAttribute('aria-expanded', 'false'); abrir.setAttribute('aria-controls', 'conversa'); abrir.append(el('i'), 'Converse', el('span', null, 'com a Alura')); abrir.setAttribute('aria-label', 'Converse com a Alura');
   const topo = el('div', 'cv-t'), x = el('button', null, '×'); x.type = 'button'; x.setAttribute('aria-label', 'Fechar conversa'); topo.append(el('p', null, 'Converse com a Alura'), x);
   const lista = el('div', 'cv-l'); lista.setAttribute('role', 'log'); lista.setAttribute('aria-live', 'polite');
   const f = el('form', 'cv-f'), campo = el('textarea'), ok = el('button', null, 'Enviar'); campo.maxLength = 1200; campo.placeholder = 'Escreva aqui'; campo.setAttribute('aria-label', 'Sua mensagem'); ok.type = 'submit'; f.append(campo, ok);
   const jen = el('a', 'cv-z', 'Falar direto com a Jenifer'); jen.target = '_blank'; jen.rel = 'noopener'; jen.href = zap('Oi, Jenifer! Estou no catálogo da Alura e queria falar com você.');
-  p.append(topo, lista, f, jen, el('p', 'cv-n', 'Quem responde aqui é uma inteligência artificial. As perguntas são guardadas sem nome nem contato, para a Alura e a Sapiência, que cuida deste site, atenderem melhor. Não envie dados pessoais.'));
+  const nota0 = el('p', 'cv-n', 'Inteligência artificial da Sapiência © 2026. Todos os direitos reservados. '), pri = el('button', null, 'Privacidade'), prt = el('span', null, 'As perguntas ficam guardadas sem nome nem contato, para melhorar o atendimento. Não envie dados pessoais.'); pri.type = 'button'; pri.setAttribute('aria-expanded', 'false'); prt.hidden = true; pri.onclick = () => { prt.hidden = !prt.hidden; pri.setAttribute('aria-expanded', String(!prt.hidden)); }; nota0.append(pri, prt);
+  p.append(topo, lista, f, jen, nota0);
   raiz.append(p, abrir); document.body.append(raiz);
   const fala = (q, t) => { const b = el('div', 'cv-m cv-' + q, t); lista.append(b); lista.scrollTop = lista.scrollHeight; return b; };
   fala('a', 'Oi! Que momento você quer reservar hoje?');
-  const alterna = v => { p.hidden = !v; raiz.classList.toggle('on', v); abrir.setAttribute('aria-expanded', String(v)); v ? campo.focus() : abrir.focus(); };
+  const alterna = v => { p.hidden = !v; raiz.classList.toggle('on', v); abrir.setAttribute('aria-expanded', String(v)); v ? (toque ? p.focus({ preventScroll: true }) : campo.focus()) : abrir.focus({ preventScroll: true }); encaixa(); };
   abrir.onclick = () => alterna(true); x.onclick = () => alterna(false);
   document.addEventListener('click', e => { if (e.target.closest('[data-conversa]')) alterna(true); });
   p.addEventListener('keydown', e => { if (e.key === 'Escape') alterna(false); });
@@ -54,7 +63,7 @@
         lista.scrollTop = lista.scrollHeight;
       } else fala('a', s === 429 ? 'Foram muitas mensagens seguidas. Espere uns minutos ou chame a Jenifer no WhatsApp.' : FORA);
     } catch { w.remove(); fala('a', FORA); }
-    ocupado = ok.disabled = false; campo.focus();
+    ocupado = ok.disabled = false; if (!toque) campo.focus();
   });
 
   // Pagamento: o botão só aparece quando a InfinitePay da Jenifer estiver ligada (na versão de teste ele aparece sempre).
