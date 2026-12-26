@@ -1,8 +1,8 @@
 {
   "name": "Alura Aromas",
   "short_name": "Alura",
-  "start_url": "./",
-  "scope": "./",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#eadbc6",
   "theme_color": "#eadbc6",
