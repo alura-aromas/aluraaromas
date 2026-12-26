@@ -96,6 +96,16 @@ void main(){
     abre(0); if (location.hash.length > 1) setTimeout(() => { const onde = vai(location.hash.slice(1)); if (onde) onde.scrollIntoView(); }, 80);
   });
 
+  // Chega no lugar certo: as fotos carregam durante a rolagem e empurram a página, então confere ao parar.
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]'); if (!a || e.defaultPrevented) return; const id = a.getAttribute('href').slice(1), t = id && document.getElementById(id); if (!t) return;
+    let vezes = 0, antes = null, largou = false; const larga = () => { largou = true; }; ['wheel', 'touchstart', 'keydown'].forEach(v => addEventListener(v, larga, { passive: true, once: true }));
+    const margem = () => parseFloat(getComputedStyle(t).scrollMarginTop) || 0;
+    const olha = () => { if (largou || vezes > 14) return; vezes++; const y = Math.round(t.getBoundingClientRect().top - margem());
+      if (y === antes && Math.abs(y) > 6) t.scrollIntoView({ behavior: calmo ? 'auto' : 'smooth', block: 'start' }); antes = y; if (Math.abs(y) > 6 || vezes < 4) setTimeout(olha, 260); };
+    setTimeout(olha, 500);
+  });
+
   // Menu de baixo: a marca desliza até o item e as ondas nascem dele
   const nav = q('.bottom-nav');
   if (nav) {
