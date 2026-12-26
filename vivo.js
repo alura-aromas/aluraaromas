@@ -105,6 +105,10 @@ void main(){
     new MutationObserver(anda).observe(nav, { subtree: true, attributes: true, attributeFilter: ['class'] }); new ResizeObserver(anda).observe(nav); anda();
   }
 
+  // O contorno dos botões só se mexe enquanto o botão aparece na tela
+  const vis = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('vis', e.isIntersecting))), cuida = r => qq('.btn', r).forEach(b => vis.observe(b));
+  cuida(document); ['#loja', '#dica', '#dx'].forEach(s => { const r = q(s); if (r) new MutationObserver(() => cuida(r)).observe(r, { childList: true }); });
+
   // Dentro dos capítulos, o menu de aromas ocupa o lugar do menu de baixo
   const dentro = new Set(), olho = new IntersectionObserver(es => { es.forEach(e => dentro[e.isIntersecting ? 'add' : 'delete'](e.target)); document.body.classList.toggle('no-livro', !!dentro.size); }, { rootMargin: '-86% 0px -8% 0px' });
   qq('.capitulos').forEach(c => olho.observe(c));

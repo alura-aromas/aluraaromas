@@ -31,6 +31,7 @@
 #pagar{width:100%;min-height:48px;margin-top:10px;border:0;cursor:pointer}#pagar+p{margin-bottom:0!important}
 #ob{margin:auto;width:min(460px,calc(100% - 24px));border-radius:26px;padding:34px 28px;text-align:center}#ob p{font:400 16px/1.55 Arial,sans-serif;color:var(--muted)}#ob .btn{display:flex;border:0}
 .cv-p:focus{outline:0}.cv-n button{border:0;background:none;padding:8px 4px;margin:-8px 0;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.cv-n span{display:block;margin-top:4px}
+.cv-f button,.cv-c button{border-radius:22px 32px 20px 28px/26px 20px 27px 19px!important}
 @media(min-width:861px){.cv{right:24px;bottom:24px}.cv-p{height:min(620px,calc(100dvh - 48px))}}
 .cv.on{z-index:60}
 @media(max-width:860px){.cv{right:14px;bottom:84px}.cv-b{--b1:58% 42% 47% 53%/48% 57% 43% 52%;--b2:45% 55% 58% 42%/56% 44% 56% 44%;--b3:54% 46% 42% 58%/43% 54% 46% 57%;width:56px;height:54px;min-height:0;padding:0;justify-content:center;font-size:0;gap:0}.cv-b span{display:none}.cv-b i{width:20px;height:32px;margin-top:-6px}

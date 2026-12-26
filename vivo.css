@@ -221,7 +221,32 @@ body.no-livro .bottom-nav{opacity:0!important;visibility:hidden;pointer-events:n
  .abre{margin-top:16px;font-size:clamp(25px,7vw,31px)}#inicio .hero-actions{margin-top:18px!important}#inicio .foto{height:41svh!important;min-height:41svh!important}#inicio .foto{background-position:50% 44%!important}
 }
 @media(prefers-reduced-motion:reduce){.dia[aria-pressed=true] .fg{animation:none}}
-/* Borda feita à mão: nenhum botão é igual ao outro */
-.btn{border-radius:30px 23px 33px 20px/26px 34px 22px 31px!important}.btn:nth-child(even),.pd:nth-child(even) .btn{border-radius:21px 34px 24px 31px/33px 22px 30px 25px!important}.btn:nth-child(3n){border-radius:34px 26px 20px 32px/24px 31px 33px 21px!important}
 .text-panel{border-radius:34px 26px 38px 24px/28px 36px 25px 38px!important}.media-panel,.foto-f img,.pack-card{border-radius:26px 38px 24px 34px/36px 25px 38px 27px!important}.media-panel img{border-radius:inherit!important}
 .livro .product-photo img{border-radius:38px 26px 44px 24px/28px 42px 27px 40px!important}
+/* ===== Botões feitos à mão: a mesma pedra do botão da conversa em toda a página ===== */
+:root{--grao:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75 .5' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .96 0 0 0 0 .82 0 0 0 .62 -.27'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");--p1:32px 50px 28px 56px/38px 27px 36px 24px;--p2:50px 30px 54px 28px/26px 38px 24px 36px;--p3:40px 58px 34px 42px/30px 25px 40px 29px}
+.btn.btn.btn{--bf:radial-gradient(120% 150% at 18% 0,#a3754a,#7f5434 52%,#61402a);--bl:#8a603c99;--ba:#fff8ea;--bs:0 12px 26px #462d1c3d;position:relative;isolation:isolate;background:none!important;border:0!important;box-shadow:none!important;color:var(--ba)!important;font:400 17px/1.15 Alura,Georgia,serif!important;letter-spacing:.02em!important;text-transform:none!important;filter:none!important;min-height:56px!important;padding:14px 28px!important;border-radius:28px!important}
+.btn::before,.btn::after,.cv-f button::before,.cv-c button::before{content:"";position:absolute;z-index:-1;pointer-events:none}
+.btn::before{inset:0;border-radius:var(--p1);background:var(--grao),var(--bf);box-shadow:var(--bs),inset 0 1px 0 #ffffff33;transition:filter .3s,border-radius .6s}
+.btn::after{inset:-6px -7px -5px -5px;border:1.3px solid var(--bl);border-radius:var(--p3);animation:pedra 15s ease-in-out infinite alternate-reverse;animation-play-state:paused}
+.btn.vis::after{animation-play-state:running}
+.btn:nth-child(even)::before,.pd:nth-child(even) .btn::before{border-radius:var(--p2)}.btn:nth-child(even)::after{animation-duration:19s;animation-delay:-7s}
+.btn:nth-child(3n)::before,.pd:nth-child(3n) .btn::before{border-radius:var(--p3)}.btn:nth-child(3n)::after{animation-delay:-11s}
+@keyframes pedra{0%{border-radius:var(--p1)}50%{border-radius:var(--p2)}100%{border-radius:var(--p3)}}
+.btn.dark.dark.dark{--bf:radial-gradient(120% 150% at 18% 0,#7f8463,#5b6145 52%,#454a34);--bl:#6b705399}
+.btn.ghost.ghost.ghost{--bf:radial-gradient(120% 150% at 18% 0,#fffaf0,#f8ecd7 60%,#f0dfc3);--bl:#8a6a4a80;--ba:#3f2c1d;--bs:0 10px 22px #462d1c21}
+.btn.small.small.small{min-height:48px!important;padding:12px 24px!important;font-size:16px!important}
+.livro .btn.gold.gold.gold{--bf:var(--t);--ba:var(--f);--bl:color-mix(in srgb,var(--t) 60%,transparent);--bs:0 14px 30px #0000002e}
+.livro .btn.ghost.ghost.ghost,.livro .btn.dark.dark.dark{--bf:linear-gradient(#ffffff24,#ffffff14);--ba:var(--t);--bl:color-mix(in srgb,var(--t) 42%,transparent);--bs:0 0 #0000}.livro .btn.ghost::before,.livro .btn.dark::before{background:var(--bf)}
+#refil .btn.gold.gold.gold{--bf:radial-gradient(120% 150% at 18% 0,#fffaf0,#f4e6c8 60%,#ead7b0);--ba:#39401f;--bl:#fbf1da80}
+.btn:hover::before{filter:brightness(1.07)}.btn:hover::after{animation-duration:4s}.btn:active{transform:scale(.985)}.btn:focus-visible{outline:2px solid #2d2118!important;outline-offset:9px}
+.hero-actions{gap:18px!important}.story-actions,.chapter-actions{gap:18px 20px!important}
+/* Menus e etapas com a mesma pedra */
+.fila b{border-radius:22px 30px 19px 27px/24px 19px 26px 18px}.fila button[aria-selected=true] b,.marca-nav,.paleta a[aria-current=true]{background:var(--grao),radial-gradient(120% 150% at 18% 0,#5d432f,#3b2919 55%,#2a1c11)!important;color:#fbf1df}
+.marca-nav{border-radius:30px 40px 26px 36px/34px 26px 32px 24px!important}.bottom-nav{border-radius:38px 52px 34px 48px/40px 33px 42px 32px!important}.paleta{border-radius:34px 44px 30px 40px/36px 28px 38px 27px!important}.paleta a{border-radius:26px 34px 24px 30px/28px 22px 30px 21px!important}
+.volta .passo{border-radius:34px 48px 30px 44px/32px 25px 34px 24px!important;background:var(--grao),#5d6640!important}.volta .passo[aria-pressed=true]{background:var(--grao),#fbf1da!important}.volta .passo:nth-of-type(even){border-radius:46px 30px 48px 32px/25px 34px 24px 32px!important}
+.fl button{border-radius:22px 30px 20px 27px/24px 19px 26px 18px!important}.instagram-cta{border-radius:24px 34px 21px 30px/26px 20px 28px 19px!important}
+@media(max-width:860px){.btn.btn.btn{min-height:52px!important;font-size:16.500px!important;padding:12px 20px!important}.pd .btn.btn.btn{font-size:15px!important;padding:10px 8px!important}}
+@media(prefers-reduced-motion:reduce){.btn::after{animation:none}}
+.pd .btn.btn.btn{margin-top:8px!important}#inicio .hero-actions{gap:17px!important}
+@media(max-width:860px){#inicio .hero-actions{gap:14px!important}}
