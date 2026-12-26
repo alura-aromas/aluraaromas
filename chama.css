@@ -32,3 +32,6 @@
 .jen-f{margin:0}.jen-f img{width:100%;border-radius:40px 54px 36px 48px/46px 38px 52px 36px}
 .jen{grid-template-columns:1fr 1fr;row-gap:clamp(44px,6vw,84px)}.jen-f img{display:block;height:auto}
 @media(max-width:860px){.jen{grid-template-columns:minmax(0,1fr);gap:30px}.jen-a{margin-top:-6px}}
+/* Composição dos textos: linhas parelhas, entrelinha mais unida e nada solto no fim */
+p,li,dd,summary,figcaption,.copy,.faq .copy{text-wrap:pretty;hyphens:manual}h1,h2,h3,.lead,.quote,.kicker,.center .copy,.catalog-intro .copy,.vidas span{text-wrap:balance}
+.copy.copy{line-height:1.66}#quem .jen .copy{line-height:1.66;margin-bottom:18px}
