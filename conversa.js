@@ -136,7 +136,7 @@
   fetch(API + 'estado').then(r => r.json()).then(({ pagamento }) => {
     if (!pagamento && !TESTE) return;
     const b = el('button', 'btn dark', 'Pagar agora com Pix ou cartão'); b.id = 'pagar'; b.type = 'button'; env.after(b);
-    nota.textContent = 'Pagamento seguro pela InfinitePay. A entrega e o valor dela são combinados depois com a Jenifer, pelo WhatsApp.';
+    nota.textContent = 'Você paga agora só os aromas. O endereço vai junto com o pedido, e a Jenifer combina com você o valor e o dia da entrega pelo WhatsApp. Pagamento seguro pela InfinitePay.';
     b.onclick = async () => {
       if (!pagamento) { nota.textContent = 'Versão de teste: falta ligar a InfinitePay da Jenifer. Nada foi cobrado.'; return; }
       b.disabled = true; b.textContent = 'Abrindo o pagamento…';
@@ -157,7 +157,7 @@
     const pago = r.j.pago === true, meu = g && g.n === n ? Object.entries(g.itens).filter(([i]) => A.by(i)).map(([i, q]) => `• ${q}x ${A.by(i).n}, ${A.by(i).f}`).join('\n') : '';
     const d = el('dialog'); d.id = 'ob'; const a = el('a', 'btn gold', pago ? 'Combinar a entrega com a Jenifer' : 'Falar com a Jenifer'); a.target = '_blank'; a.rel = 'noopener';
     a.href = zap(`Oi, Jenifer! ${pago ? 'Paguei' : 'Tentei pagar'} o pedido ${n} no catálogo.${meu ? '\n\n' + meu : ''}${meu && g.presente ? '\nÉ para presente.' : ''}\n\n${pago ? 'Vamos combinar a entrega?' : 'Pode conferir para mim?'}`);
-    d.append(el('h2', 'title', pago ? 'Seu momento está reservado.' : 'Ainda não recebemos a confirmação.'), el('p', null, pago ? 'O pagamento foi confirmado. Agora é só combinar a entrega com a Jenifer.' : 'Se você já pagou, não se preocupe: a Jenifer confere para você.'), a);
+    d.append(el('h2', 'title', pago ? 'Seu momento está reservado.' : 'Ainda não recebemos a confirmação.'), el('p', null, pago ? 'O pagamento dos aromas foi confirmado. Falta só um passo: chame a Jenifer para combinar o valor e o dia da entrega.' : 'Se você já pagou, não se preocupe: a Jenifer confere para você.'), a);
     document.body.append(d); d.showModal(); if (pago) A.esvazia(); history.replaceState(null, '', location.pathname);
   })();
 })();

@@ -262,3 +262,9 @@ body.no-livro .bottom-nav{opacity:0!important;visibility:hidden;pointer-events:n
 .faq details[open] summary::after{opacity:1;transform:scale(1.25);box-shadow:0 0 16px 3px rgba(240,190,110,.65)}
 .faq summary:focus-visible{outline:2px solid #64684c;outline-offset:4px;border-radius:8px}.faq .copy{margin:0 0 20px;max-width:64ch}
 @media(prefers-reduced-motion:reduce){.faq summary::after{transition:none}}
+/* entrega combinada */
+.ent{display:flex;align-items:center;gap:10px;margin:0 0 18px;font:400 15px/1.45 Arial,sans-serif;color:#5b4836}.ent svg{flex:none;width:22px;height:22px;color:#64684c}
+#loja{clear:both}#dx .ent{margin:-4px 0 16px}
+#pf .li-e{display:flex;justify-content:space-between;gap:14px;align-items:baseline;font:400 15px/1.4 Arial,sans-serif;color:#5b4836;padding-bottom:6px}#pf .li-e b{font-weight:700;color:#4d5530;text-align:right}
+#pf .to{gap:14px;align-items:baseline}
+.ent:has(+#loja){justify-content:center}
