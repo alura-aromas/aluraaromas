@@ -19,3 +19,7 @@
 .revenda:hover{text-decoration-color:currentColor}.revenda:focus-visible{outline:2px solid #2d2118;outline-offset:4px;border-radius:6px}
 @media(max-width:860px){.btn.btn.btn{min-height:46px!important;font-size:16px!important;padding:10px 20px!important}.pd .btn.btn.btn{min-height:44px!important;font-size:15px!important;padding:9px 6px!important}#inicio .hero-actions{max-width:288px!important;gap:12px!important}}
 @media(max-width:860px){#inicio .hero-socials{padding-right:62px;gap:10px}.revenda{font-size:15.5px;white-space:nowrap}}
+/* Diminua a luz: texto sempre legível enquanto a sala escurece */
+#ritual .cena::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:calc(var(--n,0)*(1 - var(--n,0))*3.4);background:radial-gradient(70% 62% at 72% 40%,#3a230fb8,#3a230f00 78%)}
+@media(max-width:860px){#ritual .cena::before{background:linear-gradient(#3a230f00 4%,#3a230fb8 20%,#3a230fa8 46%,#3a230f00 62%)}}
+.noite .quote{color:#ffe2b3!important}
