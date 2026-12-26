@@ -1,11 +1,11 @@
 {
-  "name": "ALURA | Velas & Aromas Artesanais",
-  "short_name": "ALURA",
+  "name": "Alura Aromas",
+  "short_name": "Alura",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0f0b09",
-  "theme_color": "#0f0b09",
+  "background_color": "#eadbc6",
+  "theme_color": "#eadbc6",
   "icons": [
     {
       "src": "assets/icon-alura-512.png",

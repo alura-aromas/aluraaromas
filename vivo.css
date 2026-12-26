@@ -250,3 +250,15 @@ body.no-livro .bottom-nav{opacity:0!important;visibility:hidden;pointer-events:n
 @media(prefers-reduced-motion:reduce){.btn::after{animation:none}}
 .pd .btn.btn.btn{margin-top:8px!important}#inicio .hero-actions{gap:17px!important}
 @media(max-width:860px){#inicio .hero-actions{gap:14px!important}}
+/* seo v12 */
+:where(img[width]){width:auto;height:auto}
+.abre-sub{margin:10px auto 0;max-width:34ch;font:400 15px/1.5 Arial,sans-serif;color:#5b4836;text-align:center;text-wrap:balance}
+@media(max-width:560px){#inicio .foto{height:36svh!important;min-height:36svh!important}}
+@media(min-width:861px){.abre-sub{font-size:16px;max-width:none}}
+.faq{margin-top:22px;max-width:760px}.faq details{border-top:1px solid rgba(94,78,57,.24)}.faq details:last-child{border-bottom:1px solid rgba(94,78,57,.24)}
+.faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:60px;padding:14px 2px}.faq summary::-webkit-details-marker{display:none}
+.faq h3{margin:0;font:400 19px/1.35 Georgia,serif;color:inherit;letter-spacing:0}
+.faq summary::after{content:'';flex:none;width:11px;height:19px;border-radius:52% 48% 50% 50%/68% 64% 36% 32%;background:#b3834f;opacity:.55;transition:transform .35s ease,opacity .35s ease}
+.faq details[open] summary::after{opacity:1;transform:scale(1.25);box-shadow:0 0 16px 3px rgba(240,190,110,.65)}
+.faq summary:focus-visible{outline:2px solid #64684c;outline-offset:4px;border-radius:8px}.faq .copy{margin:0 0 20px;max-width:64ch}
+@media(prefers-reduced-motion:reduce){.faq summary::after{transition:none}}
