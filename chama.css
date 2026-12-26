@@ -1,5 +1,5 @@
-/* Teste: botões como a gota de chama das perguntas. Forma de pétala, um pouco de textura e brilho quente no lugar do contorno. */
-:root{--gota:42px 50px 34px 30px/64% 60% 40% 36%;--brilho:0 0 7px 1px #f6c98299,0 0 24px 7px #f3c4798c;--brilho2:0 0 5px 0 #eec48a80,0 0 18px 3px #eec08259}
+/* Botões como a gota de chama das perguntas. Forma de pétala, um pouco de textura e brilho quente no lugar do contorno. */
+:root{--gota:23px 25px 36px 33px/41% 43% 57% 59%;--brilho:0 0 7px 1px #f6c98299,0 0 24px 7px #f3c4798c;--brilho2:0 0 5px 0 #eec48a80,0 0 18px 3px #eec08259}
 .btn.btn.btn,.instagram-cta.instagram-cta{--gr:var(--gc);--bf:#96673b;--bs:var(--brilho);min-height:46px!important;padding:11px 27px 12px!important}
 .btn.btn.btn::before,.instagram-cta.instagram-cta::before,.cv .cv-b.cv-b::before{border-radius:var(--gota)!important;background:var(--gr),var(--bf)!important;box-shadow:var(--bs)!important;transition:box-shadow .5s,filter .3s}
 .btn.btn.btn::after,.instagram-cta.instagram-cta::after,.cv .cv-b.cv-b::after{display:none}
