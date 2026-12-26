@@ -50,7 +50,7 @@
   const lista = el('div', 'cv-l'); lista.setAttribute('role', 'log'); lista.setAttribute('aria-live', 'polite');
   const f = el('form', 'cv-f'), campo = el('textarea'), ok = el('button', null, 'Enviar'); campo.maxLength = 1200; campo.placeholder = 'Escreva aqui'; campo.setAttribute('aria-label', 'Sua mensagem'); ok.type = 'submit'; f.append(campo, ok);
   const jen = el('a', 'cv-z', 'Falar direto com a Jenifer'); jen.target = '_blank'; jen.rel = 'noopener'; jen.href = zap('Oi, Jenifer! Estou no catálogo da Alura e queria falar com você.');
-  const nota0 = el('p', 'cv-n', 'Inteligência artificial da Sapiência © 2026. Todos os direitos reservados. '), pri = el('button', null, 'Privacidade'), prt = el('span', null, 'As perguntas ficam guardadas sem nome nem contato, para melhorar o atendimento. Não envie dados pessoais.'); pri.type = 'button'; pri.setAttribute('aria-expanded', 'false'); prt.hidden = true; pri.onclick = () => { prt.hidden = !prt.hidden; pri.setAttribute('aria-expanded', String(!prt.hidden)); }; nota0.append(pri, prt);
+  const nota0 = el('p', 'cv-n', 'IA da Sapiência. '), pri = el('button', null, 'Privacidade'), prt = el('span', null, 'As perguntas ficam guardadas sem nome nem contato, para melhorar o atendimento. Não envie dados pessoais.'); pri.type = 'button'; pri.setAttribute('aria-expanded', 'false'); prt.hidden = true; pri.onclick = () => { prt.hidden = !prt.hidden; pri.setAttribute('aria-expanded', String(!prt.hidden)); }; nota0.append(pri, prt);
   p.append(topo, lista, f, jen, nota0);
   raiz.append(p, abrir); document.body.append(raiz);
   const fala = (q, t) => { const b = el('div', 'cv-m cv-' + q, t); lista.append(b); lista.scrollTop = lista.scrollHeight; return b; };
