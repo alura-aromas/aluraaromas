@@ -109,6 +109,8 @@
     setTimeout(() => { if (balao === b) tiraToque(); }, 22000);
   };
   const espera = () => { clearTimeout(parado); parado = setTimeout(() => toca('parou'), 16000); };
+  // No celular o botão espera a primeira rolagem, para não cobrir os botões da abertura.
+  const noTopo = () => raiz.classList.toggle('topo', scrollY < 80); noTopo(); addEventListener('scroll', noTopo, { passive: true });
   addEventListener('scroll', () => {
     const y = scrollY, d = y - yy; if (balao && Math.abs(y - balaoY) > 24) tiraToque(); if (Math.abs(d) < 6) return; const n = d > 0 ? 1 : -1, agora = Date.now();
     if (n !== dir) { if (dir === 1) { viradas = viradas.filter(t => agora - t < 30000); viradas.push(agora); if (viradas.length > 2) { viradas = []; clearTimeout(releu); releu = -1; } } dir = n; }
