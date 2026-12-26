@@ -1,0 +1,18 @@
+/* Teste: botões como a gota de chama das perguntas. Forma de pétala, um pouco de textura e brilho quente no lugar do contorno. */
+:root{--gota:42px 50px 34px 30px/64% 60% 40% 36%;--brilho:0 0 7px 1px #f6c98299,0 0 24px 7px #f3c4798c;--brilho2:0 0 5px 0 #eec48a80,0 0 18px 3px #eec08259}
+.btn.btn.btn,.instagram-cta.instagram-cta{--gr:var(--gc);--bf:#96673b;--bs:var(--brilho);min-height:46px!important;padding:11px 27px 12px!important}
+.btn.btn.btn::before,.instagram-cta.instagram-cta::before,.cv .cv-b.cv-b::before{border-radius:var(--gota)!important;background:var(--gr),var(--bf)!important;box-shadow:var(--bs)!important;transition:box-shadow .5s,filter .3s}
+.btn.btn.btn::after,.instagram-cta.instagram-cta::after,.cv .cv-b.cv-b::after{display:none}
+.btn.dark.dark.dark,.btn.ghost.ghost.ghost,.pd .btn.btn.btn,#gav #env.btn.btn.btn,.instagram-cta.instagram-cta{--gr:var(--ge);--bf:#fff7e6;--ba:#5a3b20;--bs:var(--brilho2)}
+#gav #pagar.btn.btn.btn{--gr:var(--gc);--bf:#96673b;--ba:#fffaf0;--bs:var(--brilho)}
+.pd .btn.btn.btn{padding:11px 14px 12px!important}
+.cv .cv-b.cv-b{--gr:var(--gc);--bf:#96673b;--bs:var(--brilho);min-height:48px;padding:11px 32px 12px 24px}
+.livro .btn.gold.gold.gold{--gr:var(--ge);--bf:var(--t);--ba:var(--f);--bs:0 0 7px 1px #f6c98280,0 0 26px 7px #f3b9615c}
+.livro .btn.ghost.ghost.ghost,.livro .btn.dark.dark.dark{--gr:var(--gc);--bf:color-mix(in srgb,var(--f) 78%,#f3b961);--ba:var(--t);--bs:0 0 20px 4px #f3b96133}
+#refil .btn.gold.gold.gold{--gr:var(--ge);--bf:#fff3d8;--bs:0 0 7px 1px #f6d79a99,0 0 26px 7px #f3d08a66}
+.btn.btn.btn:hover::before,.btn.btn.btn:focus-visible::before,.instagram-cta.instagram-cta:hover::before,.cv .cv-b.cv-b:hover::before{box-shadow:0 0 10px 2px #ffd28ccc,0 0 38px 13px #f5bd66b3!important}
+.cv .cv-f button,.cv .cv-c button,#gav button[data-a]:not(.btn){background:var(--gc),#96673b!important;border-radius:var(--gota)!important;box-shadow:0 0 14px 3px #f3c47980!important}
+.hero-actions,.story-actions,.chapter-actions,.catalog-cta{gap:20px 24px!important}#inicio .hero-actions{gap:15px!important}#inicio .hero-actions .btn{min-width:228px!important}
+@media(max-width:860px){.cv .cv-b.cv-b{padding:10px 24px 11px 18px}.pd .btn.btn.btn{padding:11px 6px 12px!important}.instagram-cta.instagram-cta{padding-inline:22px!important}}
+@media(max-width:380px){.btn.btn.btn{padding-inline:22px!important}}
+@media(prefers-reduced-motion:reduce){.btn.btn.btn::before{transition:none}}
