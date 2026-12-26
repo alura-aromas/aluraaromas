@@ -1,25 +1,29 @@
-/* Botões delicados: mesma forma irregular, com menos peso. Só o principal é preenchido. */
-.btn.btn.btn{--bf:linear-gradient(170deg,#956b45,#805835);--bl:#a67c5566;--bs:0 5px 16px #462d1c1f;min-height:47px!important;padding:10px 24px!important;font-size:16.5px!important;letter-spacing:.012em!important}
-.btn::before{opacity:1;box-shadow:var(--bs)}
-.btn::after{inset:-4px -5px -4px -4px;border-width:1px}
-.btn.dark.dark.dark{--bf:linear-gradient(#fffaf08c,#fffaf059);--ba:#4a5232;--bl:#64684c59;--bs:inset 0 0 0 1px #64684c73}
-.btn.ghost.ghost.ghost{--bf:linear-gradient(#fffaf073,#fffaf040);--ba:#5f4229;--bl:#8a6a4a40;--bs:inset 0 0 0 1px #8a6a4a59}
-.btn.dark::before,.btn.ghost::before{background:var(--bf)}
-.pd .btn.btn.btn{--bf:linear-gradient(#fffaf099,#fffaf066);--ba:#6b4a2d;--bl:#a67c5540;--bs:inset 0 0 0 1px #a67c5599;min-height:44px!important;font-size:15.5px!important}
-.pd .btn::before{background:var(--bf)}
-#gav #pagar.btn.btn.btn{--bf:linear-gradient(170deg,#697050,#565c3f);--ba:#fffaf0;--bl:#64684c59;--bs:0 5px 16px #462d1c1f}#gav #pagar::before{background:var(--grao),var(--bf)}
-#gav #env.btn.btn.btn{--bf:linear-gradient(#fffaf099,#fffaf066);--ba:#6b4a2d;--bl:#a67c5540;--bs:inset 0 0 0 1px #a67c5599}#gav #env::before{background:var(--bf)}
-.livro .btn.gold.gold.gold{--bs:0 5px 18px #0000001f;--bl:color-mix(in srgb,var(--t) 34%,transparent)}
-.livro .btn.ghost.ghost.ghost,.livro .btn.dark.dark.dark{--bf:transparent;--bl:color-mix(in srgb,var(--t) 20%,transparent);--bs:inset 0 0 0 1px color-mix(in srgb,var(--t) 42%,transparent)}
-#refil .btn.gold.gold.gold{--bs:0 5px 16px #0000001c;--bl:#fbf1da59}
-.btn:hover::before{filter:brightness(1.04)}
-#inicio .hero-actions{gap:14px!important;max-width:318px!important}
-#inicio .hero-socials{display:flex;align-items:center;justify-content:center;gap:14px}
-.revenda{display:inline-flex;align-items:center;min-height:44px;font:italic 400 16.5px/1.2 Alura,Georgia,serif;color:#6b4a2d;text-decoration:underline;text-decoration-color:#a67c5580;text-decoration-thickness:1px;text-underline-offset:6px}
+/* Botões delicados: forma irregular, do tamanho do texto, sem textura. Só o principal é preenchido. */
+.btn.btn.btn{--bf:#8f6540;--bl:#a67c554d;--bs:0 3px 10px #462d1c17;width:auto!important;max-width:100%;min-height:42px!important;padding:9px 22px!important;font-size:15.5px!important;letter-spacing:.01em!important;border-radius:22px!important}
+.btn.btn::before{background:var(--bf);box-shadow:var(--bs)}
+.btn::after{inset:-3px -4px -3px -3px;border-width:.8px}
+.btn.dark.dark.dark{--bf:#fffaf066;--ba:#4a5232;--bs:inset 0 0 0 1px #64684c66}
+.btn.ghost.ghost.ghost{--bf:#fffaf04d;--ba:#5f4229;--bs:inset 0 0 0 1px #8a6a4a4d}
+.btn.dark::after,.btn.ghost::after,.pd .btn::after,#gav #env::after{display:none}
+.pd .btn.btn.btn{--bf:#fffaf080;--ba:#6b4a2d;--bs:inset 0 0 0 1px #a67c5580;min-height:40px!important;padding:8px 16px!important;font-size:15px!important}
+#gav #pagar.btn.btn.btn{--bf:#5f6545;--ba:#fffaf0;--bl:#64684c4d;--bs:0 3px 10px #462d1c17;width:100%!important;min-height:46px!important}
+#gav #env.btn.btn.btn{--bf:#fffaf080;--ba:#6b4a2d;--bs:inset 0 0 0 1px #a67c5580;width:100%!important;min-height:44px!important}
+.livro .btn.gold.gold.gold{--bf:var(--t);--bs:0 3px 12px #00000014;--bl:color-mix(in srgb,var(--t) 28%,transparent)}
+.livro .btn.ghost.ghost.ghost,.livro .btn.dark.dark.dark{--bf:transparent;--bs:inset 0 0 0 1px color-mix(in srgb,var(--t) 36%,transparent)}
+#refil .btn.gold.gold.gold{--bf:#fbf1da;--bs:0 3px 10px #00000014;--bl:#fbf1da4d}
+.btn:hover::before{filter:brightness(1.05)}
+.hero-actions,.story-actions,.chapter-actions,.catalog-cta{gap:12px 14px!important}
+#inicio .hero-actions{display:flex!important;flex-direction:column;align-items:center;gap:12px!important}
+#inicio .hero-actions .btn{min-width:212px!important}
+.ficha .btn{min-width:0!important}
+#inicio .hero-socials{display:flex;align-items:center;justify-content:center;gap:12px}
+.revenda{display:inline-flex;align-items:center;min-height:44px;font:italic 400 16px/1.2 Alura,Georgia,serif;color:#6b4a2d;text-decoration:underline;text-decoration-color:#a67c5580;text-decoration-thickness:1px;text-underline-offset:6px}
 .revenda:hover{text-decoration-color:currentColor}.revenda:focus-visible{outline:2px solid #2d2118;outline-offset:4px;border-radius:6px}
-@media(max-width:860px){.btn.btn.btn{min-height:46px!important;font-size:16px!important;padding:10px 20px!important}.pd .btn.btn.btn{min-height:44px!important;font-size:15px!important;padding:9px 6px!important}#inicio .hero-actions{max-width:288px!important;gap:12px!important}}
-@media(max-width:860px){#inicio .hero-socials{padding-right:62px;gap:10px}.revenda{font-size:15.5px;white-space:nowrap}}
+@media(max-width:860px){.btn.btn.btn{min-height:44px!important;font-size:15.5px!important;padding:9px 20px!important}.pd .btn.btn.btn{min-height:44px!important;font-size:14.5px!important;padding:8px 12px!important}.story-actions,.chapter-actions{justify-items:center;align-items:center}#inicio .hero-socials{padding-right:62px;gap:10px}.revenda{font-size:15.5px;white-space:nowrap}}
+
 /* Diminua a luz: texto sempre legível enquanto a sala escurece */
 #ritual .cena::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:calc(var(--n,0)*(1 - var(--n,0))*3.4);background:radial-gradient(70% 62% at 72% 40%,#3a230fb8,#3a230f00 78%)}
 @media(max-width:860px){#ritual .cena::before{background:linear-gradient(#3a230f00 4%,#3a230fb8 20%,#3a230fa8 46%,#3a230f00 62%)}}
 .noite .quote{color:#ffe2b3!important}
+.spray-body>.btn.btn.btn{justify-self:start;align-self:start}
+@media(max-width:860px){.spray-body>.btn.btn.btn{justify-self:center;align-self:center}}
