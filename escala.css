@@ -1,0 +1,30 @@
+/* Escala de Fibonacci: 13 · 21 · 34 · 55 na letra e 8 · 13 · 21 · 34 · 55 · 89 no espaço. Leitura em 16, para o texto ser confortável.
+   Ordem de importância: 1 título, 2 pergunta, 3 resposta, 4 detalhe. */
+:root{--f1:55px;--f2:34px;--f3:21px;--f4:16px;--f5:13px}
+.perg,.resp{display:block}.perg{font-family:Alura,Georgia,serif;font-weight:400;font-size:var(--f3);line-height:1.3;color:#2d2118;margin:0 0 8px;text-wrap:balance}
+.livro .perg,#refil .perg{color:var(--t,#fbf1da)}#ritual.noite .perg{color:#fdeccd}#ritual .perg{transition:color .5s}
+.section .kicker.kicker,.livro .kicker.kicker{font-size:var(--f5)!important;line-height:1.3!important;letter-spacing:.14em;margin:0 0 13px!important}
+.section .title.title,#quem .jen .title.title,#refil .title.title,#ritual .title.title{font-size:var(--f1)!important;line-height:1.08!important;margin:0 0 21px!important}
+.livro .chapter-name.chapter-name{font-size:var(--f1)!important;line-height:1!important;margin:0 0 8px!important}
+.livro .chapter-sub.chapter-sub{font-size:var(--f4)!important;line-height:1.4!important;margin:0 0 34px!important}
+.livro .perg{font-size:var(--f2);line-height:1.18;margin-bottom:13px}
+.section .copy.copy,.livro .copy.copy,#quem .jen .copy.copy{font-size:var(--f4)!important;line-height:1.62!important;margin-top:0!important;margin-bottom:21px!important}
+.livro .quote.quote,#ritual .quote.quote{font-size:var(--f3)!important;line-height:1.4!important;margin:0 0 21px!important}
+.section .lead.lead{font-size:var(--f3)!important;line-height:1.38!important;margin:0 0 13px!important}
+.elo p.elo-p,.elo p{font-size:var(--f3)!important;line-height:1.4!important}.elo .perg{font-style:normal;color:#4f5638}.elo .resp{font-size:var(--f4);line-height:1.5}
+.catalog-sheet p,.ficha p{font-size:var(--f4)}
+.jen-l{font-size:var(--f3)!important;line-height:1.4!important;margin-bottom:21px!important}.jen-a h3{font-size:var(--f5)!important;font-family:Arial,sans-serif!important;margin-bottom:8px!important}.jen-g{font-size:var(--f2)!important;line-height:1.2!important;margin-bottom:21px!important}
+.vidas b,#presentes h3,.faq summary h3{font-size:var(--f3)!important;line-height:1.28!important;margin-bottom:8px}.faq summary h3{margin:0}.vidas span{font-size:var(--f4)!important}
+#semana .quote,#clientes .quote,#clientes .chapter-sub,#dica .quote{font-size:var(--f3)!important;line-height:1.4!important}#semana .quote .resp{font:400 var(--f4)/1.5 Arial,sans-serif;color:#6b5746}#semana .quote .perg{font-style:normal}
+#semana .falar .perg{display:inline;margin:0 8px 0 0}#semana .falar{display:flex;flex-direction:column;align-items:center;gap:0}
+.story-actions,.chapter-actions,.catalog-cta{margin-top:34px!important}
+@media(max-width:860px){:root{--f1:34px;--f2:21px}.livro .quote.quote,#ritual .quote.quote{font-size:var(--f4)!important}.section .kicker.kicker,.livro .kicker.kicker{font-size:11.5px!important}.livro .chapter-sub.chapter-sub{margin-bottom:21px!important}.story-actions,.chapter-actions,.catalog-cta{margin-top:21px!important}}
+.faq summary h3{font-family:Alura,Georgia,serif!important;font-weight:400!important}
+/* Diminua a luz: o texto clareia junto com a sombra, para ser legível em qualquer ponto do controle */
+#ritual{--v:clamp(0,calc((var(--n) - .03)*13),1);--k:clamp(0,calc((var(--n) - .075)*60),1)}
+#ritual .title.title,#ritual .perg.perg{color:color-mix(in srgb,#fdeccd calc(var(--k)*100%),#2d2118)!important}#ritual .copy.copy{color:color-mix(in srgb,#f8e8cd calc(var(--k)*100%),#4f3d2e)!important}#ritual .quote.quote{color:color-mix(in srgb,#ffd9a0 calc(var(--k)*100%),#6b4526)!important}#ritual .kicker.kicker{color:color-mix(in srgb,#f3dbb4 calc(var(--k)*100%),#4a5232)!important}#ritual .luz,#ritual .luz svg{color:color-mix(in srgb,#fdeccd calc(var(--k)*100%),#5b4836)!important}
+#ritual .title,#ritual .copy,#ritual .quote,#ritual .kicker,#ritual .perg{transition:none}
+@media(min-width:861px){#ritual .cena::before{-webkit-mask:linear-gradient(#0000,#000 22%,#000 86%,#0000);mask:linear-gradient(#0000,#000 22%,#000 86%,#0000)}}
+#ritual .cena::before{opacity:calc(var(--v)*(1.12 - var(--n)))!important;background:linear-gradient(90deg,#3a230f00 22%,#3a230f4d 36%,#3a230fbf 50%,#3a230fd9 62%,#3a230fd9)!important}
+@media(max-width:860px){#ritual .cena::before{background:linear-gradient(#3a230f00 1%,#3a230fd9 13%,#3a230fd4 50%,#3a230f00 68%)!important}}
+@media(min-width:861px){#dica .copy{margin-inline:0!important}}
