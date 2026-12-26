@@ -515,7 +515,7 @@ const DIA=[
 const LI={todos:'Todos',atmos:'Velas Atmos',classica:'Velas clássicas',spray:'Home sprays',kit:'Kits'},SE={todos:'Tudo',casa:'Aconchego de casa',pausa:'Uma pausa só minha',natureza:'Natureza',energia:'Energia e frescor',leve:'Leveza',presenca:'Presença'};
 const by=i=>P.find(p=>p.id===i),R=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 let C={},li='kit',se='todos',hoje=(new Date().getDay()+6)%7;
-try{const x=JSON.parse(localStorage.getItem(CH))||{};for(const k in x)if(by(k)&&x[k]>0)C[k]=x[k]}catch(e){}
+try{const x=/* só esta visita: fechou a aba, começa vazio */JSON.parse(sessionStorage.getItem(CH))||{};for(const k in x)if(by(k)&&x[k]>0)C[k]=x[k]}catch(e){}
 const im=(p,a='')=>`<img src="../assets/${p.i}" loading="lazy" alt="${a}">`,diaDe=p=>DIA.find(d=>by(d.p).a===p.a);
 const LUZ=new Set(),junta=x=>x.length<2?x.join(''):x.slice(0,-1).join(', ')+' e '+x.at(-1);
 $('dias').innerHTML=DIA.map((d,i)=>`<button class="dia" type="button" data-d="${i}" aria-pressed="false" aria-label="${d.d}"><span class="pt"><img width='344' height='310' src="../assets/pote-apagado.webp" alt="" loading="lazy"><img width='344' height='310' class="on" src="../assets/pote-aceso.webp" alt="" loading="lazy"><img class="fg" src="../assets/chama.webp" alt="" loading="lazy" style="--a:${(i*.37).toFixed(2)}s"></span>${d.c}</button>`).join('');
@@ -530,7 +530,7 @@ function loja(){const b=(o,s,k)=>Object.entries(o).map(([i,t])=>`<button type="b
 const x=P.filter(p=>(li==='todos'||p.k===li)&&(se==='todos'||p.s.includes(se)));
 $('loja').innerHTML=x.length?x.map(p=>`<article class="pd"><button class="fo" type="button" data-v="${p.id}" aria-label="Ver ${p.n}, ${p.f}">${im(p)}</button><h3>${p.n}</h3><p>${p.f}</p><p class="pn">${p.no}</p><p class="pp">${R(p.p)}</p><button class="btn gold" type="button" data-a="${p.id}" aria-label="Reservar um momento com ${p.n}, ${p.f}">Reservar momento</button><button class="lk" type="button" data-v="${p.id}">Ver detalhes</button></article>`).join(''):'<p class="vz">Nenhum aroma nessa combinação. Tente outro filtro.</p>'}
 function ver(id){const p=by(id),d=diaDe(p);$('dx').innerHTML=`${im(p,p.f+' '+p.n)}<div><h3 class="chapter-name" id="dn">${p.n}</h3><p class="chapter-sub">${p.l}</p><p class="copy">${p.t}</p><p class="quote">${p.q}</p><div class="notes">${p.no}</div><p class="price">${p.f} · <b>${R(p.p)}</b><br>Combina com ${d.d.toLowerCase()}.</p><p class="ent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5 12 4l8 4.5v7L12 20l-8-4.5z"/><path d="M4 8.5 12 13l8-4.5M12 13v7"/></svg><span>Entrega combinada à parte, pelo WhatsApp.</span></p><button class="btn gold" type="button" data-a="${p.id}">Reservar momento</button><a class="lk" data-duvida="${p.id}" target="_blank" rel="noopener" href="https://wa.me/${FONE}?text=${encodeURIComponent(`Oi, Jenifer! Tenho uma dúvida sobre ${p.n} (${p.f}).`)}">Tirar uma dúvida sobre ${p.n}</a></div>`;$('det').showModal()}
-function sacola(){dias();try{localStorage.setItem(CH,JSON.stringify(C))}catch(e){}
+function sacola(){dias();try{sessionStorage.setItem(CH,JSON.stringify(C))}catch(e){}
 const k=Object.keys(C),n=k.reduce((s,i)=>s+C[i],0),t=k.reduce((s,i)=>s+C[i]*by(i).p,0);$('n').textContent=n;$('mm').hidden=!n;
 $('sb').textContent=n?`${n} ${n>1?'momentos reservados':'momento reservado'} para você.`:'Nenhum momento reservado ainda. Que tal começar pelo aroma do dia?';
 $('ls').innerHTML=k.map(i=>{const p=by(i);return`<li>${im(p)}<div><b>${p.n}</b>${p.f}<br>${R(p.p*C[i])}</div><div class="ac"><button type="button" data-m="${i}" aria-label="Tirar um ${p.n}">−</button>${C[i]}<button type="button" data-p="${i}" aria-label="Mais um ${p.n}">+</button></div></li>`}).join('');
@@ -557,4 +557,4 @@ loja();sacola();
 window.ALURA={P,C,by,R,FONE,AD,IMG:'../assets/',esvazia(){for(const k in C)delete C[k];sacola()}};
 if(AD)document.querySelectorAll('a[href*="5531987596969"]').forEach(a=>{if(a.id==='env')return;const u=new URL(a.href);u.searchParams.set('text',(u.searchParams.get('text')||'')+'\nVim pelo '+AD+'.');a.href=u.href.replace(/\+/g,'%20')});
 }
-</script><script src='../conversa-nova.js?v=2'></script><script src='../medida.js?v=1'></script><script src='../vivo.js?v=12'></script></body></html>
+</script><script src='../conversa-3.js?v=1'></script><script src='../medida.js?v=1'></script><script src='../vivo.js?v=12'></script></body></html>
