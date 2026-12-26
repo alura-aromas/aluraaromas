@@ -1,0 +1,21 @@
+/* Botões delicados: mesma forma irregular, com menos peso. Só o principal é preenchido. */
+.btn.btn.btn{--bf:linear-gradient(170deg,#956b45,#805835);--bl:#a67c5566;--bs:0 5px 16px #462d1c1f;min-height:47px!important;padding:10px 24px!important;font-size:16.5px!important;letter-spacing:.012em!important}
+.btn::before{opacity:1;box-shadow:var(--bs)}
+.btn::after{inset:-4px -5px -4px -4px;border-width:1px}
+.btn.dark.dark.dark{--bf:linear-gradient(#fffaf08c,#fffaf059);--ba:#4a5232;--bl:#64684c59;--bs:inset 0 0 0 1px #64684c73}
+.btn.ghost.ghost.ghost{--bf:linear-gradient(#fffaf073,#fffaf040);--ba:#5f4229;--bl:#8a6a4a40;--bs:inset 0 0 0 1px #8a6a4a59}
+.btn.dark::before,.btn.ghost::before{background:var(--bf)}
+.pd .btn.btn.btn{--bf:linear-gradient(#fffaf099,#fffaf066);--ba:#6b4a2d;--bl:#a67c5540;--bs:inset 0 0 0 1px #a67c5599;min-height:44px!important;font-size:15.5px!important}
+.pd .btn::before{background:var(--bf)}
+#gav #pagar.btn.btn.btn{--bf:linear-gradient(170deg,#697050,#565c3f);--ba:#fffaf0;--bl:#64684c59;--bs:0 5px 16px #462d1c1f}#gav #pagar::before{background:var(--grao),var(--bf)}
+#gav #env.btn.btn.btn{--bf:linear-gradient(#fffaf099,#fffaf066);--ba:#6b4a2d;--bl:#a67c5540;--bs:inset 0 0 0 1px #a67c5599}#gav #env::before{background:var(--bf)}
+.livro .btn.gold.gold.gold{--bs:0 5px 18px #0000001f;--bl:color-mix(in srgb,var(--t) 34%,transparent)}
+.livro .btn.ghost.ghost.ghost,.livro .btn.dark.dark.dark{--bf:transparent;--bl:color-mix(in srgb,var(--t) 20%,transparent);--bs:inset 0 0 0 1px color-mix(in srgb,var(--t) 42%,transparent)}
+#refil .btn.gold.gold.gold{--bs:0 5px 16px #0000001c;--bl:#fbf1da59}
+.btn:hover::before{filter:brightness(1.04)}
+#inicio .hero-actions{gap:14px!important;max-width:318px!important}
+#inicio .hero-socials{display:flex;align-items:center;justify-content:center;gap:14px}
+.revenda{display:inline-flex;align-items:center;min-height:44px;font:italic 400 16.5px/1.2 Alura,Georgia,serif;color:#6b4a2d;text-decoration:underline;text-decoration-color:#a67c5580;text-decoration-thickness:1px;text-underline-offset:6px}
+.revenda:hover{text-decoration-color:currentColor}.revenda:focus-visible{outline:2px solid #2d2118;outline-offset:4px;border-radius:6px}
+@media(max-width:860px){.btn.btn.btn{min-height:46px!important;font-size:16px!important;padding:10px 20px!important}.pd .btn.btn.btn{min-height:44px!important;font-size:15px!important;padding:9px 6px!important}#inicio .hero-actions{max-width:288px!important;gap:12px!important}}
+@media(max-width:860px){#inicio .hero-socials{padding-right:62px;gap:10px}.revenda{font-size:15.5px;white-space:nowrap}}
