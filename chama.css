@@ -16,3 +16,4 @@
 @media(max-width:860px){.cv .cv-b.cv-b{padding:10px 24px 11px 18px}.pd .btn.btn.btn{padding:11px 6px 12px!important}.instagram-cta.instagram-cta{padding-inline:22px!important}}
 @media(max-width:380px){.btn.btn.btn{padding-inline:22px!important}}
 @media(prefers-reduced-motion:reduce){.btn.btn.btn::before{transition:none}}
+.pe .pag{display:flex;flex-wrap:wrap;justify-content:center;gap:0 14px;max-width:820px;margin:14px auto 6px;font-size:15px}.pe .pag a,.pe .sap a{display:inline-block;padding:10px 6px}.pe .sap a{padding:10px 0}
