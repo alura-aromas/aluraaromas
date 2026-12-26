@@ -57,6 +57,14 @@
   const alterna = v => { if (v) { tiraToque(); if (!lista.childElementCount) { const t = leitura(); abre(OI + t.texto); } mede('chat_aberto'); } raiz.classList.remove('some'); p.hidden = !v; raiz.classList.toggle('on', v); abrir.setAttribute('aria-expanded', String(v)); v ? (toque ? p.focus({ preventScroll: true }) : campo.focus()) : abrir.focus({ preventScroll: true }); encaixa(); };
   abrir.onclick = () => alterna(true); x.onclick = () => alterna(false);
   document.addEventListener('click', e => { if (e.target.closest('[data-conversa]')) alterna(true); });
+  // "Tirar uma dúvida" abre a conversa já falando do aroma. Sem este arquivo, o link leva ao WhatsApp da Jenifer.
+  document.addEventListener('click', e => {
+    const d = e.target.closest('[data-duvida]'), a = d && A.by(d.dataset.duvida); if (!a) return; e.preventDefault();
+    const det = document.getElementById('det'); if (det && det.open) det.close();
+    const t = `O que você quer saber sobre ${a.n}? Conto do aroma, do momento que combina com ele ou do refil.`, u = conversa[conversa.length - 1];
+    if (!u || u.texto !== t) abre(lista.childElementCount ? t : 'Oi! ' + t);
+    alterna(true); campo.placeholder = 'Pergunte sobre ' + a.n;
+  });
   p.addEventListener('keydown', e => { if (e.key === 'Escape') alterna(false); });
   campo.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); f.requestSubmit(); } });
   // Jornada (5 A's): o mesmo modelo do assistente da Sapiência. O botão some enquanto a pessoa rola e volta quando ela para.

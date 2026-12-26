@@ -268,3 +268,5 @@ body.no-livro .bottom-nav{opacity:0!important;visibility:hidden;pointer-events:n
 #pf .li-e{display:flex;justify-content:space-between;gap:14px;align-items:baseline;font:400 15px/1.4 Arial,sans-serif;color:#5b4836;padding-bottom:6px}#pf .li-e b{font-weight:700;color:#4d5530;text-align:right}
 #pf .to{gap:14px;align-items:baseline}
 .ent:has(+#loja){justify-content:center}
+a.junta{box-sizing:border-box;padding:12px 0;text-align:center}.ficha a.junta{text-align:left}@media(max-width:860px){.ficha a.junta{text-align:center}}
+@media(min-width:861px){.livro a.junta{text-align:left}}
